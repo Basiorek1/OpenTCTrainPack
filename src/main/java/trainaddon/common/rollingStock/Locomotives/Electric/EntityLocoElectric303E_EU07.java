@@ -10,7 +10,6 @@ import train.common.api.SpeedHandler;
 import train.common.core.util.TraincraftUtil;
 import train.common.library.sounds.SoundRecord;
 import trainaddon.client.render.locomotive.electric.Model303E;
-import trainaddon.client.render.locomotive.electric.Model4E;
 import trainaddon.common.library.Info;
 
 public class EntityLocoElectric303E_EU07 extends ElectricTrain {
@@ -24,14 +23,62 @@ public class EntityLocoElectric303E_EU07 extends ElectricTrain {
     @Override
     public SoundRecord getSoundRecord() { return Sound; }
 
+    // folder z teksturami
+    private static final String TEX_DIR = "textures/trains/Locomotives/Electric/303E_/";
+
+    // {nazwa w grze, nazwa pliku w folderze 303E_ bez .png}
+    // kazda linijka = 1 malowanie (Skin16, Skin17, ...)
+    // NOWE DOPISUJ TYLKO NA KONCU
+    private static final String[][] TEXTURES = {
+            {"PKP Cargo 1",           "303E_EU07_PKPC"},
+            {"PKP Cargo 1 TV",        "303E_EU07_PKPC_TV"},
+            {"PKP Cargo 1 ZEZ",       "303E_EU07_PKPC_ZEZ"},
+            {"PKP Cargo 2",           "303E_EU07_PKPC2"},
+            {"PKP Cargo 2 TV",        "303E_EU07_PKPC2_TV"},
+            {"PKP Cargo 2 ZEZ",       "303E_EU07_PKPC2_ZEZ"},
+            {"PKP Intercity 1",       "303E_EU07_PKPIC1"},
+            {"PKP Intercity 1 Olkol", "303E_EU07_PKPIC1_Olkol"},
+            {"PKP Intercity 1 TV",    "303E_EU07_PKPIC1_TV"},
+            {"PKP Intercity 1 ZEZ",   "303E_EU07_PKPIC1_ZEZ"},
+            {"PKP Intercity 2",       "303E_EU07_PKPIC2"},
+            {"PKP Intercity 2 Olkol", "303E_EU07_PKPIC2_Olkol"},
+            {"PKP Intercity 2 TV",    "303E_EU07_PKPIC2_TV"},
+            {"PKP Intercity 2 ZEZ",   "303E_EU07_PKPIC2_ZEZ"},
+            {"PKP Intercity 3",       "303E_EU07_PKPIC3"},
+            {"PKP Intercity 3 Olkol", "303E_EU07_PKPIC3_Olkol"},
+            {"PKP Intercity 3 TV",    "303E_EU07_PKPIC3_TV"},
+            {"PKP Intercity 3 ZEZ",   "303E_EU07_PKPIC3_ZEZ"},
+            {"PKP Intercity 4",       "303E_EU07_PKPIC4"},
+            {"PKP Intercity 4 Olkol", "303E_EU07_PKPIC4_Olkol"},
+            {"PKP Intercity 4 TV",    "303E_EU07_PKPIC4_TV"},
+            {"PKP Intercity 4 ZEZ",   "303E_EU07_PKPIC4_ZEZ"},
+            {"Captrain",              "303E_EU07_CAPTRAIN"},
+            {"Ecco Rail",             "303E_EU07_ECCO"},
+            {"LTG Cargo",             "303E_EU07_LTG"},
+            {"SKPL",                  "303E_EU07_SKPL"},
+            {"SP Cargo",              "303E_EU07_SPCARGO"},
+            {"SP Cargo ZEZ",          "303E_EU07_SPCARGO_ZEZ"},
+            {"SSKL",                  "303E_EU07_SSKL"},
+    };
+
+    // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)
+    public static final String[] SKINS = new String[TEXTURES.length];
+    static {
+        for (int i = 0; i < SKINS.length; i++) {
+            SKINS[i] = "Skin" + (16 + i);
+        }
+    }
+
     public EntityLocoElectric303E_EU07(World world) {
         super(world);
         setupTextureDescription();
     }
 
-    // kolejnosc = kolejnosc skinow w rejestracji: Skin16, Skin17, ...
+    // kolejnosc = kolejnosc SKINS
     public void setupTextureDescription() {
-        InsertTexture(0, "PKP Cargo");   // Skin16
+        for (int i = 0; i < TEXTURES.length; i++) {
+            InsertTexture(i, TEXTURES[i][0]);
+        }
     }
 
     // limit vmax takze w ukrotnieniu
@@ -70,15 +117,21 @@ public class EntityLocoElectric303E_EU07 extends ElectricTrain {
                 null) {
             @Override
             public ResourceLocation getTextureFile(String colorAsString) {
-                String texturePath = "";
-                switch (colorAsString.toLowerCase()) {
-                    case "skin16":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EU07_PKPC1";
-                        break;
-
+                String s = colorAsString == null ? "" : colorAsString.toLowerCase();
+                int skin = 16;
+                if (s.startsWith("skin")) {
+                    try {
+                        skin = Integer.parseInt(s.substring(4));
+                    } catch (NumberFormatException ignored) { }
+                } else if (s.equals("empty")) {
+                    skin = 100;   // FoxTC zamienia Skin100 na "Empty"
+                } else if (s.equals("full")) {
+                    skin = 101;   // FoxTC zamienia Skin101 na "Full"
                 }
-                texturePath += ".png";
-                return new ResourceLocation(Info.modID, texturePath);
+                int index = skin - 16;
+                if (index < 0 || index >= TEXTURES.length) index = 0;
+
+                return new ResourceLocation(Info.modID, TEX_DIR + TEXTURES[index][1] + ".png");
             }
         });
     }

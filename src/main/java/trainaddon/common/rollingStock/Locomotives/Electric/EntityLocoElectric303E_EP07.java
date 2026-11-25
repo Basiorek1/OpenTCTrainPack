@@ -23,29 +23,52 @@ public class EntityLocoElectric303E_EP07 extends ElectricTrain {
     @Override
     public SoundRecord getSoundRecord() { return Sound; }
 
+    // folder z teksturami
+    private static final String TEX_DIR = "textures/trains/Locomotives/Electric/303E_/";
+
+    // {nazwa w grze, nazwa pliku w folderze 303E_ bez .png}
+    // kazda linijka = 1 malowanie (Skin16, Skin17, ...)
+    // NOWE DOPISUJ TYLKO NA KONCU
+    private static final String[][] TEXTURES = {
+            {"PKP Intercity 1",            "303E_EP07_PKPIC1"},
+            {"PKP Intercity 1 TV",         "303E_EP07_PKPIC1_TV"},
+            {"PKP Intercity 1 ZEZ",        "303E_EP07_PKPIC1_ZEZ"},
+            {"PKP Intercity 2",            "303E_EP07_PKPIC2"},
+            {"PKP Intercity 2 TV",         "303E_EP07_PKPIC2_TV"},
+            {"PKP Intercity 2 ZEZ",        "303E_EP07_PKPIC2_ZEZ"},
+            {"PKP Intercity 3",            "303E_EP07_PKPIC3"},
+            {"PKP Intercity 3 TV",         "303E_EP07_PKPIC3_TV"},
+            {"PKP Intercity 3 ZEZ",        "303E_EP07_PKPIC3_ZEZ"},
+            {"PKP Intercity 4",            "303E_EP07_PKPIC4"},
+            {"PKP Intercity 4 TV",         "303E_EP07_PKPIC4_TV"},
+            {"PKP Intercity 4 ZEZ",        "303E_EP07_PKPIC4_ZEZ"},
+            {"EP07-332 (2026)",            "303E_EP07-332_2026"},
+            {"EP07-339 (2026)",            "303E_EP07-339_2026"},
+            {"EP07-356 (2026)",            "303E_EP07-356_2026"},
+            {"EP07-375 (2026)",            "303E_EP07-375_2026"},
+            {"EP07-376 (2020)",            "303E_EP07-376_2020"},
+            {"EP07-442 (2026)",            "303E_EP07-442_2026"},
+            {"EP07-544 (2026)",            "303E_EP07-544_2026"},
+    };
+
+    // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)
+    public static final String[] SKINS = new String[TEXTURES.length];
+    static {
+        for (int i = 0; i < SKINS.length; i++) {
+            SKINS[i] = "Skin" + (16 + i);
+        }
+    }
+
     public EntityLocoElectric303E_EP07(World world) {
         super(world);
         setupTextureDescription();
     }
 
-    // kolejnosc = kolejnosc skinow w rejestracji: Skin16, Skin17, ...
+    // kolejnosc = kolejnosc SKINS
     public void setupTextureDescription() {
-        InsertTexture(0, "PKP Intercity 1");// Skin16
-        InsertTexture(1, "PKP Intercity 1 Olkol");
-        InsertTexture(2, "PKP Intercity 1 TV");
-        InsertTexture(3, "PKP Intercity 1 ZEZ");
-        InsertTexture(4, "PKP Intercity 2");
-        InsertTexture(5, "PKP Intercity 2 Olkol");
-        InsertTexture(6, "PKP Intercity 2 TV");
-        InsertTexture(7, "PKP Intercity 2 ZEZ");
-        InsertTexture(8, "PKP Intercity 3");
-        InsertTexture(9, "PKP Intercity 3 Olkol");
-        InsertTexture(10, "PKP Intercity 3 TV");
-        InsertTexture(11, "PKP Intercity 3 ZEZ");
-        InsertTexture(12, "PKP Intercity 4");
-        InsertTexture(13, "PKP Intercity 4 Olkol");
-        InsertTexture(14, "PKP Intercity 4 TV");
-        InsertTexture(15, "PKP Intercity 4 ZEZ");
+        for (int i = 0; i < TEXTURES.length; i++) {
+            InsertTexture(i, TEXTURES[i][0]);
+        }
     }
 
     // limit vmax takze w ukrotnieniu
@@ -84,59 +107,21 @@ public class EntityLocoElectric303E_EP07 extends ElectricTrain {
                 null) {
             @Override
             public ResourceLocation getTextureFile(String colorAsString) {
-                String texturePath = "";
-                switch (colorAsString.toLowerCase()) {
-                    case "skin16":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC1";
-                        break;
-                    case "skin17":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC1_Olkol";
-                        break;
-                    case "skin18":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC1_TV";
-                        break;
-                    case "skin19":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC1_ZEZ";
-                        break;
-                    case "skin20":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC2";
-                        break;
-                    case "skin21":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC2_Olkol";
-                        break;
-                    case "skin22":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC2_TV";
-                        break;
-                    case "skin23":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC2_ZEZ";
-                        break;
-                    case "skin24":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC3";
-                        break;
-                    case "skin25":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC3_Olkol";
-                        break;
-                    case "skin26":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC3_TV";
-                        break;
-                    case "skin27":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC3_ZEZ";
-                        break;
-                    case "skin28":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC4";
-                        break;
-                    case "skin29":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC4_Olkol";
-                        break;
-                    case "skin30":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC4_TV";
-                        break;
-                    case "skin31":
-                        texturePath = "textures/trains/Locomotives/Electric/303E_/303E_EP07_PKPIC4_ZEZ";
-                        break;
+                String s = colorAsString == null ? "" : colorAsString.toLowerCase();
+                int skin = 16;
+                if (s.startsWith("skin")) {
+                    try {
+                        skin = Integer.parseInt(s.substring(4));
+                    } catch (NumberFormatException ignored) { }
+                } else if (s.equals("empty")) {
+                    skin = 100;   // FoxTC zamienia Skin100 na "Empty"
+                } else if (s.equals("full")) {
+                    skin = 101;   // FoxTC zamienia Skin101 na "Full"
                 }
-                texturePath += ".png";
-                return new ResourceLocation(Info.modID, texturePath);
+                int index = skin - 16;
+                if (index < 0 || index >= TEXTURES.length) index = 0;
+
+                return new ResourceLocation(Info.modID, TEX_DIR + TEXTURES[index][1] + ".png");
             }
         });
     }
