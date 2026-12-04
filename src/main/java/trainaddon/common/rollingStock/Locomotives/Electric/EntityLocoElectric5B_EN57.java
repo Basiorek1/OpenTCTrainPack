@@ -48,16 +48,17 @@ public class EntityLocoElectric5B_EN57 extends ElectricTrain {
     }
 
     // miejsca: (id, wzdluz pojazdu, wysokosc, w bok, rola)
+    // 0 = koniec od strony kabiny (wozek), -7.2 = koniec od strony czlonu s
     @Override
     protected SeatDefinition[] getSeatDefinitions() {
         return new SeatDefinition[] {
-                new SeatDefinition("driver",      -6.9F, 0.15F,  0.0F, SeatRole.DRIVER),
-                new SeatDefinition("passenger_1", -5.4F, 0.0F,   0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_2", -5.4F, 0.0F,  -0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("driver",      -0.3F, 0.15F,  0.0F, SeatRole.DRIVER),
+                new SeatDefinition("passenger_1", -1.8F, 0.0F,   0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_2", -1.8F, 0.0F,  -0.3F, SeatRole.PASSENGER),
                 new SeatDefinition("passenger_3", -3.6F, 0.0F,   0.3F, SeatRole.PASSENGER),
                 new SeatDefinition("passenger_4", -3.6F, 0.0F,  -0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_5", -1.8F, 0.0F,   0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_6", -1.8F, 0.0F,  -0.3F, SeatRole.PASSENGER)
+                new SeatDefinition("passenger_5", -5.4F, 0.0F,   0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_6", -5.4F, 0.0F,  -0.3F, SeatRole.PASSENGER)
         };
     }
 
@@ -90,8 +91,8 @@ public class EntityLocoElectric5B_EN57 extends ElectricTrain {
         Traincraft.traincraftRegistry.RegisterRollingStockModel(new TrainRenderRecord(Info.modID,
                 EntityLocoElectric5B_EN57.class, new Model5B(),
                 "5B_",
-                new float[]{-3.6F, 0.14F, 0F},
-                new float[]{0F, 180F, 180F},
+                new float[]{-3.6F, 0.14F, 0F},   // model obrocony: kabina po stronie wozka (jak ICE)
+                new float[]{0F, 0F, 180F},
                 null) {
             @Override
             public ResourceLocation getTextureFile(String colorAsString) {

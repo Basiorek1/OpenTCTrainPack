@@ -52,7 +52,7 @@ public class EntityPassenger6B_EN57 extends AbstractPassengerCar {
     public String transportCountry() { return "PL"; }
 
     @Override
-    public float getOptimalDistance(EntityMinecart cart) { return 4.3F; }
+    public float getOptimalDistance(EntityMinecart cart) { return 4.05F; }
 
     @Override
     public void onRenderInsertRecord() {

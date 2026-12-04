@@ -39,6 +39,7 @@ public class EntityLocoDiesel411D extends DieselTrain {
         InsertTexture(2, "PKP CARGO");
         InsertTexture(3, "SP CARGO");
         InsertTexture(4, "SSKL");
+        InsertTexture(5, "SSKL 2");
     }
 
     // limit vmax takze w ukrotnieniu
@@ -96,6 +97,9 @@ public class EntityLocoDiesel411D extends DieselTrain {
                         break;
                     case "skin20":
                         texturePath = "textures/trains/Locomotives/Diesel/411D_/411D_SSKL";
+                        break;
+                    case "skin21":
+                        texturePath = "textures/trains/Locomotives/Diesel/411D_/411D_SSKL2";
                         break;
                 }
                 texturePath += ".png";
