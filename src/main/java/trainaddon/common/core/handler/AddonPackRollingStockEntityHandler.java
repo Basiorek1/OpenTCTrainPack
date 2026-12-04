@@ -5,21 +5,15 @@ import train.common.library.EnumTrainType;
 import train.common.library.register.TrainRecord;
 import trainaddon.common.FoxTCAddonPack;
 import trainaddon.common.library.AddonRollingStockItems;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric104E_Wiadra_Polowki;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric112E_B;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric112E_A;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric4E_EU07;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric4E_EP07;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectricEP08;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric303E_EU07;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric303E_EP07;
+import trainaddon.common.rollingStock.Locomotives.Diesel.EntityLocoDiesel754;
+import trainaddon.common.rollingStock.Locomotives.Electric.*;
 import trainaddon.common.rollingStock.Locomotives.Diesel.EntityLocoDiesel411D;
 import trainaddon.common.rollingStock.Wagons.Freight.EntityFreight412W;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric5B_EN57;
+import trainaddon.common.rollingStock.Wagons.Passenger.EntityPassenger111A;
 import trainaddon.common.rollingStock.Wagons.Passenger.EntityPassenger6B_EN57;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric203E_A;
-import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric203E_B;
 import trainaddon.common.rollingStock.Locomotives.Diesel.EntityLocoDiesel303D;
+import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectricAEI_E_EU06;
+import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric4Ep_EP07P;
 
 public class AddonPackRollingStockEntityHandler
 {
@@ -163,6 +157,49 @@ public class AddonPackRollingStockEntityHandler
                         .setMHP(2250).setMaxSpeed(120).setFuelConsumption(25)
                         .setHeatingTime(170).setAccelerationRate(0.6).setBrakeRate(0.9)
                         .setTankCapacity(6000).setBogieLocoPosition(-8.2),
+                Instance()
+        );
+
+        Traincraft.traincraftRegistry.RegisterRollingStockEntity(
+                AddonRollingStockItems.minecart111A.item,
+                new TrainRecord("PKP 111A", EntityPassenger111A.class, AddonRollingStockItems.minecart111A.item,
+                        EnumTrainType.Passenger, 4.0, EntityPassenger111A.SKINS, 12),
+                Instance()
+        );
+
+        Traincraft.traincraftRegistry.RegisterRollingStockEntity(
+                AddonRollingStockItems.minecartAEI_E_EU06.item,
+                new TrainRecord("PKP AEI E EU06", EntityLocoElectricAEI_E_EU06.class, AddonRollingStockItems.minecartAEI_E_EU06.item,
+                        EnumTrainType.Electric, 8, new String[]{"Skin16", "Skin17", "Skin18", "Skin19", "Skin20", "Skin21", "Skin22"}, 12)
+                        .setMHP(2700).setMaxSpeed(125).setFuelConsumption(25)
+                        .setHeatingTime(170).setAccelerationRate(0.7).setBrakeRate(0.9).setBogieLocoPosition(-4.3),
+                Instance()
+        );
+
+        Traincraft.traincraftRegistry.RegisterRollingStockEntity(
+                AddonRollingStockItems.minecart4Ep_EP07P.item,
+                new TrainRecord("PKP 4Ep EP07P", EntityLocoElectric4Ep_EP07P.class, AddonRollingStockItems.minecart4Ep_EP07P.item,
+                        EnumTrainType.Electric, 8, EntityLocoElectric4Ep_EP07P.SKINS, 12)
+                        .setMHP(2700).setMaxSpeed(125).setFuelConsumption(25)
+                        .setHeatingTime(170).setAccelerationRate(0.7).setBrakeRate(0.9).setBogieLocoPosition(-4.3),
+                Instance()
+        );
+
+        Traincraft.traincraftRegistry.RegisterRollingStockEntity(
+                AddonRollingStockItems.minecart754.item,
+                new TrainRecord("ČD 754", EntityLocoDiesel754.class, AddonRollingStockItems.minecart754.item,
+                        EnumTrainType.Diesel, 7.4, new String[]{"Skin16"}, 12)
+                        .setMHP(1800).setMaxSpeed(100).setFuelConsumption(20).setTankCapacity(4000)
+                        .setHeatingTime(170).setAccelerationRate(0.6).setBrakeRate(0.9).setBogieLocoPosition(-4.5),
+                Instance()
+        );
+
+        Traincraft.traincraftRegistry.RegisterRollingStockEntity(
+                AddonRollingStockItems.minecart105Na.item,
+                new TrainRecord("Konstal 105Na", EntityLocoElectric105Na.class, AddonRollingStockItems.minecart105Na.item,
+                        EnumTrainType.Electric, 1.7, EntityLocoElectric105Na.SKINS, 12)
+                        .setMHP(270).setMaxSpeed(70).setFuelConsumption(10)
+                        .setHeatingTime(60).setAccelerationRate(0.8).setBrakeRate(0.9).setBogieLocoPosition(-7.2),
                 Instance()
         );
     }

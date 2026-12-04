@@ -41,3 +41,13 @@ entity.opentc.PKP ET41-B.name=ET41-B (PKP)
 
 item.opentc:minecartSU46.name=SU46 (PKP)
 entity.opentc.PKP SU46.name=SU46 (PKP)
+
+item.opentc:minecart111A.name=111A (PKP)
+
+item.opentc:minecartAEI_E_EU06.name=AEI E EU06 (PKP)
+
+item.opentc:minecart4Ep_EP07P.name=EP07P (PKP)
+
+item.opentc:minecart754.name=754 (ČD)
+
+item.opentc:minecart105Na.name=105Na (Konstal)

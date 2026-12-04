@@ -1,0 +1,111 @@
+package trainaddon.common.rollingStock.Locomotives.Electric;
+
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
+import train.client.render.register.TrainRenderRecord;
+import train.common.Traincraft;
+import train.common.api.ElectricTrain;
+import train.common.api.SpeedHandler;
+import train.common.core.util.TraincraftUtil;
+import train.common.library.sounds.SoundRecord;
+import trainaddon.client.render.locomotive.electric.Model4Ep;
+import trainaddon.common.library.Info;
+
+public class EntityLocoElectric4Ep_EP07P extends ElectricTrain {
+
+    public static final SoundRecord Sound = new SoundRecord(EntityLocoElectric4Ep_EP07P.class,
+            Info.modID + ":4e_horn", 0.8F,
+            Info.modID + ":4e_run", 0.4F, 50,
+            Info.modID + ":4e_idle", 0.3F, 50,
+            false, " ", 0);
+
+    @Override
+    public SoundRecord getSoundRecord() { return Sound; }
+
+    // folder z teksturami
+    private static final String TEX_DIR = "textures/trains/Locomotives/Electric/4Ep_/";
+
+    // {nazwa w grze, nazwa pliku w folderze 4Ep_ bez .png}
+    // kazda linijka = 1 malowanie (Skin16, Skin17, ...)
+    // NOWE DOPISUJ TYLKO NA KONCU
+    private static final String[][] TEXTURES = {
+            {"Polregio", "4Ep_EP07P_Polregio"},
+            {"Przewozy Regionalne", "4Ep_EP07P_PrzewozyRegionalne"},
+    };
+
+    // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)
+    public static final String[] SKINS = new String[TEXTURES.length];
+    static {
+        for (int i = 0; i < SKINS.length; i++) {
+            SKINS[i] = "Skin" + (16 + i);
+        }
+    }
+
+    public EntityLocoElectric4Ep_EP07P(World world) {
+        super(world);
+        setupTextureDescription();
+    }
+
+    // kolejnosc = kolejnosc SKINS
+    public void setupTextureDescription() {
+        for (int i = 0; i < TEXTURES.length; i++) {
+            InsertTexture(i, TEXTURES[i][0]);
+        }
+    }
+
+    // limit vmax takze w ukrotnieniu
+    @Override
+    public void limitSpeedOnTCRail() {
+        super.limitSpeedOnTCRail();
+        if (canBePulled) {
+            float max = SpeedHandler.handleSpeed(getMaxSpeed(), maxSpeed, this);
+            double v = Math.sqrt(motionX * motionX + motionZ * motionZ);
+            if (v > max) {
+                motionX *= max / v;
+                motionZ *= max / v;
+            }
+        }
+    }
+
+    @Override
+    public void updateRiderPosition() { TraincraftUtil.updateRider(this, 0.25, 0.15, 0); }
+
+    @Override
+    public String transportCountry() { return "PL"; }
+
+    @Override
+    public String getInventoryName() { return "PKP 4Ep EP07P"; }
+
+    @Override
+    public float getOptimalDistance(EntityMinecart cart) { return 0.4F; }
+
+    @Override
+    public void onRenderInsertRecord() {
+        Traincraft.traincraftRegistry.RegisterRollingStockModel(new TrainRenderRecord(Info.modID,
+                EntityLocoElectric4Ep_EP07P.class, new Model4Ep(),
+                "4Ep_",
+                new float[]{-1.65F, 0.14F, 0F},
+                new float[]{0F, 180F, 180F},
+                null) {
+            @Override
+            public ResourceLocation getTextureFile(String colorAsString) {
+                String s = colorAsString == null ? "" : colorAsString.toLowerCase();
+                int skin = 16;
+                if (s.startsWith("skin")) {
+                    try {
+                        skin = Integer.parseInt(s.substring(4));
+                    } catch (NumberFormatException ignored) { }
+                } else if (s.equals("empty")) {
+                    skin = 100;   // FoxTC zamienia Skin100 na "Empty"
+                } else if (s.equals("full")) {
+                    skin = 101;   // FoxTC zamienia Skin101 na "Full"
+                }
+                int index = skin - 16;
+                if (index < 0 || index >= TEXTURES.length) index = 0;
+
+                return new ResourceLocation(Info.modID, TEX_DIR + TEXTURES[index][1] + ".png");
+            }
+        });
+    }
+}
