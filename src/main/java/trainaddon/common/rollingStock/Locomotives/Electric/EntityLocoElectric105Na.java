@@ -32,7 +32,7 @@ public class EntityLocoElectric105Na extends ElectricTrain {
     }
 
     // folder z teksturami
-    private static final String TEX_DIR = "textures/trains/Locomotives/Electric/105Na/";
+    private static final String TEX_DIR = "textures/trains/Locomotives/Electric/105Na_/";
 
     // {nazwa w grze, nazwa pliku w folderze 105Na bez .png}
     // kazda linijka = 1 malowanie (Skin16, Skin17, ...)
@@ -63,13 +63,13 @@ public class EntityLocoElectric105Na extends ElectricTrain {
     @Override
     protected SeatDefinition[] getSeatDefinitions() {
         return new SeatDefinition[] {
-                new SeatDefinition("driver",      -6.9F, 0.15F,  0.0F, SeatRole.DRIVER),
-                new SeatDefinition("passenger_1", -5.4F, 0.0F,   0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_2", -5.4F, 0.0F,  -0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_3", -3.6F, 0.0F,   0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_4", -3.6F, 0.0F,  -0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_5", -1.8F, 0.0F,   0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_6", -1.8F, 0.0F,  -0.3F, SeatRole.PASSENGER)
+                new SeatDefinition("driver",      -6.9F, -0.25F,  0.0F, SeatRole.DRIVER),
+                new SeatDefinition("passenger_1", -5.1F, -0.25F,  0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_2", -5.1F, -0.25F, -0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_3", -3.3F, -0.25F,  0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_4", -3.3F, -0.25F, -0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_5", -1.5F, -0.25F,  0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_6", -1.5F, -0.25F, -0.3F, SeatRole.PASSENGER)
         };
     }
 
@@ -103,7 +103,7 @@ public class EntityLocoElectric105Na extends ElectricTrain {
                 EntityLocoElectric105Na.class, new Model105Na(),
                 "105Na_",
                 new float[]{-3.6F, 0.14F, 0F},
-                new float[]{0F, 180F, 180F},
+                new float[]{0F, 0F, 180F},
                 null) {
             @Override
             public ResourceLocation getTextureFile(String colorAsString) {

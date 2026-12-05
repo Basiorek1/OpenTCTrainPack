@@ -7,8 +7,9 @@ import train.client.render.register.TrainRenderRecord;
 import train.common.Traincraft;
 import train.common.api.ElectricTrain;
 import train.common.api.SpeedHandler;
-import train.common.core.util.TraincraftUtil;
 import train.common.library.sounds.SoundRecord;
+import train.common.seats.SeatDefinition;
+import train.common.seats.SeatRole;
 import trainaddon.client.render.locomotive.electric.Model4Ep;
 import trainaddon.common.library.Info;
 
@@ -68,8 +69,16 @@ public class EntityLocoElectric4Ep_EP07P extends ElectricTrain {
         }
     }
 
+    // miejsca: (id, wzdluz, wysokosc, w bok, rola, kabina)
+    // 0 = koniec od strony wozka-hitboxa, -4.3 = koniec od strony glownego hitboxa (setBogieLocoPosition(-4.3))
+    // dwie kabiny - maszynista wybiera miejsce w menu siedzen (R / przycisk Seats)
     @Override
-    public void updateRiderPosition() { TraincraftUtil.updateRider(this, 0.25, 0.15, 0); }
+    protected SeatDefinition[] getSeatDefinitions() {
+        return new SeatDefinition[] {
+                new SeatDefinition("driver_a", -4.0F, 0.15F, 0.0F, SeatRole.DRIVER, "cab_a"),
+                new SeatDefinition("driver_b", -0.3F, 0.15F, 0.0F, SeatRole.DRIVER, "cab_b")
+        };
+    }
 
     @Override
     public String transportCountry() { return "PL"; }

@@ -13,5 +13,8 @@
   "303e_idle": {"category": "master", "sounds": [{"name": "303e_idle", "stream": true}]},
   "411d_horn": {"category": "master", "sounds": [{"name": "411d_horn", "stream": true}]},
   "411d_run":  {"category": "master", "sounds": [{"name": "411d_run",  "stream": true}]},
-  "411d_idle": {"category": "master", "sounds": [{"name": "411d_idle", "stream": true}]}
+  "411d_idle": {"category": "master", "sounds": [{"name": "411d_idle", "stream": true}]},
+  "5b_horn": { "category": "neutral", "sounds": ["5b_horn"] },
+  "5b_run":  { "category": "neutral", "sounds": [{ "name": "5b_run", "stream": false }] },
+  "5b_idle": { "category": "neutral", "sounds": [{ "name": "5b_idle", "stream": false }] }
 }

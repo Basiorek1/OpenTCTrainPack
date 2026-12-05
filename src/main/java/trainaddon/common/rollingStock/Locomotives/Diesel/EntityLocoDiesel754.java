@@ -7,8 +7,9 @@ import train.client.render.register.TrainRenderRecord;
 import train.common.Traincraft;
 import train.common.api.DieselTrain;
 import train.common.api.LiquidManager;
-import train.common.core.util.TraincraftUtil;
 import train.common.library.sounds.SoundRecord;
+import train.common.seats.SeatDefinition;
+import train.common.seats.SeatRole;
 import trainaddon.client.render.locomotive.diseal.Model754;
 import trainaddon.common.library.Info;
 
@@ -37,9 +38,16 @@ public class EntityLocoDiesel754 extends DieselTrain {
         InsertTexture(0, "ČD");   // Skin16
     }
 
-    // maszynista: (odleglosc od glownego hitboxa, wysokosc, bok)
+    // miejsca: (id, wzdluz, wysokosc, w bok, rola, kabina)
+    // 0 = koniec od strony wozka-hitboxa, -4.5 = koniec od strony glownego hitboxa (setBogieLocoPosition(-4.5))
+    // dwie kabiny - maszynista wybiera miejsce w menu siedzen (R / przycisk Seats)
     @Override
-    public void updateRiderPosition() { TraincraftUtil.updateRider(this, 0.3, 0.15, 0); }
+    protected SeatDefinition[] getSeatDefinitions() {
+        return new SeatDefinition[] {
+                new SeatDefinition("driver_a", -4.2F, 0.15F, 0.0F, SeatRole.DRIVER, "cab_a"),
+                new SeatDefinition("driver_b", -0.3F, 0.15F, 0.0F, SeatRole.DRIVER, "cab_b")
+        };
+    }
 
     @Override
     public String transportCountry() { return "CZ"; }
@@ -57,7 +65,7 @@ public class EntityLocoDiesel754 extends DieselTrain {
                 EntityLocoDiesel754.class, new Model754(),
                 "754_",
                 new float[]{-2.2F, 0.14F, 0F},
-                new float[]{0F, 180F, 180F},
+                new float[]{0F, 0F, 180F},
                 null,
                 "smoke",
                 new ArrayList<double[]>() {{

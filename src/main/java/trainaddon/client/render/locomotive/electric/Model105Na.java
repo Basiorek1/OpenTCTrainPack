@@ -12,7 +12,7 @@ import tmt.ModelRendererTurbo;
 public class Model105Na extends ModelConverter {
 
 	private int textureX = 512;
-	private int textureY = 512;
+	private int textureY = 256;
 
 	public Model105Na(){
 		bodyModel = new ModelRendererTurbo[240];
@@ -996,7 +996,7 @@ public class Model105Na extends ModelConverter {
 		super.render(entity, f0, f1, f2, f3, f4, scale); // pudlo
 
 		tmt.Tessellator.bindTexture(new net.minecraft.util.ResourceLocation(trainaddon.common.library.Info.modID,
-				"textures/trains/Locomotives/Electric/105Na/105Na_Bogie.png"));
+				"textures/trains/Locomotives/Electric/105Na_/105Na_Bogie.png"));
 
 		org.lwjgl.opengl.GL11.glPushMatrix();
 		org.lwjgl.opengl.GL11.glTranslatef(BOGIE_FRONT_X, BOGIE_Y, 0F);

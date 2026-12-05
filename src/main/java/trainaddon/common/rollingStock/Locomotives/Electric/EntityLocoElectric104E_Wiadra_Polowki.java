@@ -7,8 +7,9 @@ import train.client.render.register.TrainRenderRecord;
 import train.common.Traincraft;
 import train.common.api.ElectricTrain;
 import train.common.api.SpeedHandler;
-import train.common.core.util.TraincraftUtil;
 import train.common.library.sounds.SoundRecord;
+import train.common.seats.SeatDefinition;
+import train.common.seats.SeatRole;
 import trainaddon.client.render.locomotive.electric.Model104E_Wiadra_Polowki;
 import trainaddon.common.library.Info;
 
@@ -48,8 +49,16 @@ public class EntityLocoElectric104E_Wiadra_Polowki extends ElectricTrain {
         }
     }
 
+    // miejsca: (id, wzdluz, wysokosc, w bok, rola, kabina)
+    // 0 = koniec od strony wozka-hitboxa, -4.6 = koniec od strony glownego hitboxa (SPRAWDZ swoja wartosc setBogieLocoPosition)
+    // dwie kabiny - maszynista wybiera miejsce w menu siedzen (R / przycisk Seats)
     @Override
-    public void updateRiderPosition() { TraincraftUtil.updateRider(this, 0.1, 0, 0.0); }
+    protected SeatDefinition[] getSeatDefinitions() {
+        return new SeatDefinition[] {
+                new SeatDefinition("driver_a", -4.6F, 0.0F, 0.0F, SeatRole.DRIVER, "cab_a"),
+                new SeatDefinition("driver_b", -0.3F, 0.0F, 0.0F, SeatRole.DRIVER, "cab_b")
+        };
+    }
 
     @Override
     public String transportCountry() { return "PL"; }

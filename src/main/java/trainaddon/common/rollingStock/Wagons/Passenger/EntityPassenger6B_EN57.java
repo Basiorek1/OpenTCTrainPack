@@ -52,14 +52,14 @@ public class EntityPassenger6B_EN57 extends AbstractPassengerCar {
     public String transportCountry() { return "PL"; }
 
     @Override
-    public float getOptimalDistance(EntityMinecart cart) { return 4.05F; }
+    public float getOptimalDistance(EntityMinecart cart) { return 4.15F; }
 
     @Override
     public void onRenderInsertRecord() {
         Traincraft.traincraftRegistry.RegisterRollingStockModel(new TrainRenderRecord(Info.modID,
                 EntityPassenger6B_EN57.class, new Model6B(),
                 "6B_",
-                new float[]{0F, 0.14F, 0F},
+                new float[]{0.125F, 0.14F, 0F},
                 new float[]{0F, 180F, 180F},
                 null) {
             @Override

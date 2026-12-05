@@ -7,8 +7,9 @@ import train.client.render.register.TrainRenderRecord;
 import train.common.Traincraft;
 import train.common.api.DieselTrain;
 import train.common.api.LiquidManager;
-import train.common.core.util.TraincraftUtil;
 import train.common.library.sounds.SoundRecord;
+import train.common.seats.SeatDefinition;
+import train.common.seats.SeatRole;
 import trainaddon.client.render.locomotive.diseal.Model303D;
 import trainaddon.common.library.Info;
 
@@ -37,9 +38,16 @@ public class EntityLocoDiesel303D extends DieselTrain {
         InsertTexture(0, "PKP zielona");   // Skin16
     }
 
-    // maszynista: (odleglosc od glownego hitboxa, wysokosc, bok)
+    // miejsca: (id, wzdluz, wysokosc, w bok, rola, kabina)
+    // 0 = koniec od strony wozka-hitboxa, -8.2 = koniec od strony glownego hitboxa (setBogieLocoPosition(-8.2))
+    // dwie kabiny - maszynista wybiera miejsce w menu siedzen (R / przycisk Seats)
     @Override
-    public void updateRiderPosition() { TraincraftUtil.updateRider(this, 0.3, 0.15, 0); }
+    protected SeatDefinition[] getSeatDefinitions() {
+        return new SeatDefinition[] {
+                new SeatDefinition("driver_a", -7.9F, 0.15F, 0.0F, SeatRole.DRIVER, "cab_a"),
+                new SeatDefinition("driver_b", -0.3F, 0.15F, 0.0F, SeatRole.DRIVER, "cab_b")
+        };
+    }
 
     @Override
     public String transportCountry() { return "PL"; }

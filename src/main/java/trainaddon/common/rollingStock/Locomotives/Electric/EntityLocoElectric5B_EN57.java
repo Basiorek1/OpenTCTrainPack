@@ -16,11 +16,10 @@ import trainaddon.common.library.Info;
 
 public class EntityLocoElectric5B_EN57 extends ElectricTrain {
 
-    // klakson, jazda, postoj - na razie dzwieki z FoxTC
     public static final SoundRecord Sound = new SoundRecord(EntityLocoElectric5B_EN57.class,
-            "tc:eu07_horn", 0.8F,
-            "tc:vl10_idle", 0.2F, 50,
-            "tc:vl10_idle", 0.2F, 50,
+            Info.modID + ":5b_horn", 0.8F,
+            Info.modID + ":5b_run", 0.4F, 50,
+            Info.modID + ":5b_idle", 0.3F, 50,
             false, " ", 0);
 
     @Override
@@ -52,7 +51,7 @@ public class EntityLocoElectric5B_EN57 extends ElectricTrain {
     @Override
     protected SeatDefinition[] getSeatDefinitions() {
         return new SeatDefinition[] {
-                new SeatDefinition("driver",      -0.3F, 0.15F,  0.0F, SeatRole.DRIVER),
+                new SeatDefinition("driver",      -0.3F, 0.0F, -0.3F, SeatRole.DRIVER),
                 new SeatDefinition("passenger_1", -1.8F, 0.0F,   0.3F, SeatRole.PASSENGER),
                 new SeatDefinition("passenger_2", -1.8F, 0.0F,  -0.3F, SeatRole.PASSENGER),
                 new SeatDefinition("passenger_3", -3.6F, 0.0F,   0.3F, SeatRole.PASSENGER),
