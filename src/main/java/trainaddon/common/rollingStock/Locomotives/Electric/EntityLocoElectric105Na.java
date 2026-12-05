@@ -41,6 +41,8 @@ public class EntityLocoElectric105Na extends ElectricTrain {
             {"Warszawa", "105Na_Warszawa"},
             {"Elbląg",   "105Na_Elblag"},
             {"Gdańsk",   "105Na_Gdansk"},
+            {"Kraków",   "105Na_Krakow"},
+            {"Śląsk",   "105Na_Slask"},
     };
 
     // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)
@@ -82,6 +84,10 @@ public class EntityLocoElectric105Na extends ElectricTrain {
     // odstep przy sprzeganiu (od skrajnych hitboxow)
     @Override
     public float getOptimalDistance(EntityMinecart cart) { return 0.4F; }
+
+    // zasieg sprzegania palikiem (domyslnie optimal + 2.4) - wiekszy, zeby dwa 105Na sie lapaly
+    @Override
+    public float getLinkageDistance(EntityMinecart cart) { return 6.0F; }
 
     // vmax dziala tez w ukrotnieniu
     @Override
