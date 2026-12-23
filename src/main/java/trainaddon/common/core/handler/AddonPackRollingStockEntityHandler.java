@@ -200,7 +200,7 @@ public class AddonPackRollingStockEntityHandler
                 new TrainRecord("Konstal 105Na", EntityLocoElectric105Na.class, AddonRollingStockItems.minecart105Na.item,
                         EnumTrainType.Electric, 1.7, EntityLocoElectric105Na.SKINS, 12)
                         .setMHP(270).setMaxSpeed(70).setFuelConsumption(10)
-                        .setHeatingTime(60).setAccelerationRate(0.8).setBrakeRate(0.9).setBogieLocoPosition(-7.2),
+                        .setHeatingTime(60).setAccelerationRate(0.8).setBrakeRate(0.9).setBogieLocoPosition(-3.7),
                 Instance()
         );
 

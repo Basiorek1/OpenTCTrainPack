@@ -7,7 +7,6 @@ import train.client.render.register.TrainRenderRecord;
 import train.common.Traincraft;
 import train.common.api.ElectricTrain;
 import train.common.api.SpeedHandler;
-import train.common.core.util.TraincraftUtil;
 import train.common.library.sounds.SoundRecord;
 import train.common.seats.SeatDefinition;
 import train.common.seats.SeatRole;
@@ -63,17 +62,18 @@ public class EntityLocoElectric105Na extends ElectricTrain {
     }
 
     // miejsca: (id, wzdluz pojazdu, wysokosc, w bok, rola)
-    // 0 = koniec od strony wozka-hitboxa, -7.2 = koniec od strony glownego hitboxa
+    // hitboxy stoja nad czopami wozkow: 0 = wozek-hitbox, -3.7 = glowny hitbox
+    // WYMAGA w rejestracji: .setBogieLocoPosition(-3.7)
     @Override
     protected SeatDefinition[] getSeatDefinitions() {
         return new SeatDefinition[] {
-                new SeatDefinition("driver",      -6.9F, -0.25F,  0.0F, SeatRole.DRIVER),
-                new SeatDefinition("passenger_1", -5.1F, -0.25F,  0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_2", -5.1F, -0.25F, -0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_3", -3.3F, -0.25F,  0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_4", -3.3F, -0.25F, -0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_5", -1.5F, -0.25F,  0.3F, SeatRole.PASSENGER),
-                new SeatDefinition("passenger_6", -1.5F, -0.25F, -0.3F, SeatRole.PASSENGER)
+                new SeatDefinition("driver",      -5.15F, -0.25F,  0.0F, SeatRole.DRIVER),
+                new SeatDefinition("passenger_1", -3.35F, -0.25F,  0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_2", -3.35F, -0.25F, -0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_3", -1.55F, -0.25F,  0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_4", -1.55F, -0.25F, -0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_5",  0.25F, -0.25F,  0.3F, SeatRole.PASSENGER),
+                new SeatDefinition("passenger_6",  0.25F, -0.25F, -0.3F, SeatRole.PASSENGER)
         };
     }
 
@@ -83,9 +83,9 @@ public class EntityLocoElectric105Na extends ElectricTrain {
     @Override
     public String getInventoryName() { return "Konstal 105Na"; }
 
-    // odstep przy sprzeganiu (od skrajnych hitboxow)
+    // odstep przy sprzeganiu: hitboxy sa ok. 1.75 bloku od czola, wiec 0.4 + 1.75
     @Override
-    public float getOptimalDistance(EntityMinecart cart) { return 0.4F; }
+    public float getOptimalDistance(EntityMinecart cart) { return 2.15F; }
 
     // zasieg sprzegania palikiem (domyslnie optimal + 2.4) - wiekszy, zeby dwa 105Na sie lapaly
     @Override
@@ -110,7 +110,7 @@ public class EntityLocoElectric105Na extends ElectricTrain {
         Traincraft.traincraftRegistry.RegisterRollingStockModel(new TrainRenderRecord(Info.modID,
                 EntityLocoElectric105Na.class, new Model105Na(),
                 "105Na_",
-                new float[]{-3.6F, 0.14F, 0F},
+                new float[]{-1.85F, 0.14F, 0F},   // polowa rozstawu czopow (3.7 / 2)
                 new float[]{0F, 0F, 180F},
                 null) {
             @Override
