@@ -5,6 +5,7 @@ import train.common.library.EnumTrainType;
 import train.common.library.register.TrainRecord;
 import trainaddon.common.FoxTCAddonPack;
 import trainaddon.common.library.AddonRollingStockItems;
+import trainaddon.common.rollingStock.Locomotives.Diesel.EntityLocoDiesel6D_SM42;
 import trainaddon.common.rollingStock.Locomotives.Diesel.EntityLocoDiesel754;
 import trainaddon.common.rollingStock.Locomotives.Electric.*;
 import trainaddon.common.rollingStock.Locomotives.Diesel.EntityLocoDiesel411D;
@@ -200,6 +201,15 @@ public class AddonPackRollingStockEntityHandler
                         EnumTrainType.Electric, 1.7, EntityLocoElectric105Na.SKINS, 12)
                         .setMHP(270).setMaxSpeed(70).setFuelConsumption(10)
                         .setHeatingTime(60).setAccelerationRate(0.8).setBrakeRate(0.9).setBogieLocoPosition(-7.2),
+                Instance()
+        );
+
+        Traincraft.traincraftRegistry.RegisterRollingStockEntity(
+                AddonRollingStockItems.minecart6D_SM42.item,
+                new TrainRecord("PKP 6D SM42", EntityLocoDiesel6D_SM42.class, AddonRollingStockItems.minecart6D_SM42.item,
+                        EnumTrainType.Diesel, 7.2, new String[]{"Skin16"}, 12)
+                        .setMHP(800).setMaxSpeed(90).setFuelConsumption(15).setTankCapacity(3000)
+                        .setHeatingTime(150).setAccelerationRate(0.5).setBrakeRate(0.9).setBogieLocoPosition(-3.4),
                 Instance()
         );
     }

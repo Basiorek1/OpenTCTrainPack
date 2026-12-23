@@ -31,6 +31,7 @@ public enum AddonRollingStockItems
     minecart4Ep_EP07P("4Ep-EP07P-icon", ELECTRIC, 20),
     minecart754("754-icon", DIESEL, 20),
     minecart105Na("105Na-icon", ELECTRIC, 20),
+    minecart6D_SM42("6D-SM42-icon", DIESEL, 20),
     ;
 
 

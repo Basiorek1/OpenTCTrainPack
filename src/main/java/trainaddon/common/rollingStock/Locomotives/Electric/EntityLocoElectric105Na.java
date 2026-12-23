@@ -43,6 +43,8 @@ public class EntityLocoElectric105Na extends ElectricTrain {
             {"Gdańsk",   "105Na_Gdansk"},
             {"Kraków",   "105Na_Krakow"},
             {"Śląsk",   "105Na_Slask"},
+            {"Wrocław 1",   "105Na_Wroclaw1"},
+            {"Wrocław 2",   "105Na_Wroclaw2"},
     };
 
     // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)
