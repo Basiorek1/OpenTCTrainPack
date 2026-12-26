@@ -28,12 +28,34 @@ public class EntityLocoElectric104E_Wiadra_Polowki extends ElectricTrain {
         setupTextureDescription();
     }
 
+    // folder z teksturami
+    private static final String TEX_DIR = "textures/trains/Locomotives/Electric/104E_Wiadra_Polowki_/";
+
+    // {nazwa w grze, nazwa pliku w folderze 104E_Wiadra_Polowki_ bez .png}
+    // kazda linijka = 1 malowanie (Skin16, Skin17, ...)
+    // NOWE DOPISUJ TYLKO NA KONCU
+    private static final String[][] TEXTURES = {
+            {"PKP Rodzyn", "104E_Wiadra_Polowki_Rodzyn"},
+            {"EP09-047 (2026)", "104E_Wiadra_Polowki_EP09-047"},
+            {"SSKL",       "104E_Wiadra_Polowki_SSKL"},
+            {"Railjet",    "104E_Wiadra_Polowki_Railjet"},
+            {"SP Cargo",   "104E_Wiadra_Polowki_SPCARGO"},
+            {"PKP Cargo",  "104E_Wiadra_Polowki_PKPCARGO"},
+    };
+
+    // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)
+    public static final String[] SKINS = new String[TEXTURES.length];
+    static {
+        for (int i = 0; i < SKINS.length; i++) {
+            SKINS[i] = "Skin" + (16 + i);
+        }
+    }
+
+    // kolejnosc = kolejnosc SKINS
     public void setupTextureDescription() {
-        InsertTexture(0, "PKP Rodzyn");
-        InsertTexture(1, "SSKL");
-        InsertTexture(2, "Railjet");
-        InsertTexture(3, "SP Cargo");
-        InsertTexture(4, "PKP Cargo");
+        for (int i = 0; i < TEXTURES.length; i++) {
+            InsertTexture(i, TEXTURES[i][0]);
+        }
     }
 
     @Override
@@ -50,7 +72,7 @@ public class EntityLocoElectric104E_Wiadra_Polowki extends ElectricTrain {
     }
 
     // miejsca: (id, wzdluz, wysokosc, w bok, rola, kabina)
-    // 0 = koniec od strony wozka-hitboxa, -4.6 = koniec od strony glownego hitboxa (SPRAWDZ swoja wartosc setBogieLocoPosition)
+    // 0 = koniec od strony wozka-hitboxa, -4.7 = koniec od strony glownego hitboxa
     // dwie kabiny - maszynista wybiera miejsce w menu siedzen (R / przycisk Seats)
     @Override
     protected SeatDefinition[] getSeatDefinitions() {
@@ -79,26 +101,21 @@ public class EntityLocoElectric104E_Wiadra_Polowki extends ElectricTrain {
                 null) {
             @Override
             public ResourceLocation getTextureFile(String colorAsString) {
-                String texturePath = "";
-                switch (colorAsString.toLowerCase()) {
-                    case "skin16":
-                        texturePath = "textures/trains/Locomotives/Electric/104E_Wiadra_Polowki_/104E_Wiadra_Polowki_Rodzyn";
-                        break;
-                    case "skin17":
-                        texturePath = "textures/trains/Locomotives/Electric/104E_Wiadra_Polowki_/104E_Wiadra_Polowki_SSKL";
-                        break;
-                    case "skin18":
-                        texturePath = "textures/trains/Locomotives/Electric/104E_Wiadra_Polowki_/104E_Wiadra_Polowki_Railjet";
-                        break;
-                    case "skin19":
-                        texturePath = "textures/trains/Locomotives/Electric/104E_Wiadra_Polowki_/104E_Wiadra_Polowki_SPCARGO";
-                        break;
-                    case "skin20":
-                        texturePath = "textures/trains/Locomotives/Electric/104E_Wiadra_Polowki_/104E_Wiadra_Polowki_PKPCARGO";
-                        break;
+                String s = colorAsString == null ? "" : colorAsString.toLowerCase();
+                int skin = 16;
+                if (s.startsWith("skin")) {
+                    try {
+                        skin = Integer.parseInt(s.substring(4));
+                    } catch (NumberFormatException ignored) { }
+                } else if (s.equals("empty")) {
+                    skin = 100;   // FoxTC zamienia Skin100 na "Empty"
+                } else if (s.equals("full")) {
+                    skin = 101;   // FoxTC zamienia Skin101 na "Full"
                 }
-                texturePath += ".png";
-                return new ResourceLocation(Info.modID, texturePath);
+                int index = skin - 16;
+                if (index < 0 || index >= TEXTURES.length) index = 0;
+
+                return new ResourceLocation(Info.modID, TEX_DIR + TEXTURES[index][1] + ".png");
             }
         });
     }

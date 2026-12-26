@@ -9,6 +9,7 @@ import org.lwjgl.opengl.GL11;
 import tmt.ModelConverter;
 import tmt.ModelRendererTurbo;
 import tmt.Tessellator;
+import trainaddon.common.library.Info;
 
 /** This file was exported via the (Default) FlansMod Exporter of<br>
  *  FMT (Fex's Modelling Toolbox) v.2.7.7 &copy; 2026 - Fexcraft.net<br>
@@ -20,11 +21,12 @@ public class Model6D extends ModelConverter {
 	private int textureY = 512;
 
 	// ===== WOZKI (Model6D_Bogie) =====
-	// Sciezka jak w Model4Ep (BOGIE_TEXTURE) - jesli tam masz inny poczatek sciezki, zmien tylko poczatek
-	private static final ResourceLocation BOGIE_TEXTURE = new ResourceLocation("opentc", "textures/trains/6D_/6D_Bogie.png");
+	// tekstura wozka: assets/opentc/textures/trains/Locomotives/Diesel/6D_/6D_Bogie.png
+	private static final ResourceLocation BOGIE_TEXTURE = new ResourceLocation(Info.modID,
+			"textures/trains/Locomotives/Diesel/6D_/6D_Bogie.png");
 	private static final float BOGIE_FRONT_X = 2.21875F;  // czop przedni x=35.5 -> 35.5/16
 	private static final float BOGIE_REAR_X = -1.15625F;  // czop tylny x=-18.5 -> -18.5/16
-	private static final float BOGIE_Y = 0.0F;            // ujemne = wyzej, 0.0625 = 1 mikroblok
+	private static final float BOGIE_Y = 0.0625F;         // ujemne = wyzej, 0.0625 = 1 mikroblok
 	private final Model6D_Bogie bogie = new Model6D_Bogie();
 
 	public Model6D(){
@@ -89,7 +91,7 @@ public class Model6D extends ModelConverter {
 		bodyModel[14] = new ModelRendererTurbo(this, 257, 1, textureX, textureY);
 		bodyModel[14].addShapeBox(0, 0, 0, 2, 2, 2, 0, -0.5f, -0.5f, 0, 0, 0, 0, -1, -0.5f, -1, -1, -0.5f, -1, 0, 0, 0, 0, 0, 0, -1.5f, 0, -0.5f, -0.5f, 0, -0.5f);
 		bodyModel[14].setRotationPoint(52.0f, -17.0f, -5.0f);
-		bodyModel[14].rotateAngleY = -3.1415927f;
+		bodyModel[14].rotateAngleY = 3.1415927f;
 
 		bodyModel[15] = new ModelRendererTurbo(this, 1, 33, textureX, textureY);
 		bodyModel[15].addShapeBox(0, 0, 0, 54, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, -0.5f, -0.5f, 0, -0.5f, -0.5f, 0, 0, 0, -1, 0, 0, -1, 0, 0, 0, 0, 0);
@@ -106,12 +108,12 @@ public class Model6D extends ModelConverter {
 		bodyModel[18] = new ModelRendererTurbo(this, 305, 1, textureX, textureY);
 		bodyModel[18].addShapeBox(0, 0, 0, 2, 2, 2, 0, -1, -0.5f, -1, -1, -0.5f, -1, 0, 0, 0, -0.5f, -0.5f, 0, -0.5f, 0, -0.5f, -1.5f, 0, -0.5f, 0, 0, 0, 0, 0, 0);
 		bodyModel[18].setRotationPoint(52.0f, -17.0f, -7.0f);
-		bodyModel[18].rotateAngleY = -1.5707964f;
+		bodyModel[18].rotateAngleY = 1.5707964f;
 
 		bodyModel[19] = new ModelRendererTurbo(this, 337, 1, textureX, textureY);
 		bodyModel[19].addShapeBox(0, 0, 0, 2, 2, 2, 0, -1, -0.5f, -1, -1, -0.5f, -1, -0.5f, -0.5f, 0, 0, 0, 0, -1.5f, 0, -0.5f, -0.5f, 0, -0.5f, 0, 0, 0, 0, 0, 0);
 		bodyModel[19].setRotationPoint(52.0f, -17.0f, 5.0f);
-		bodyModel[19].rotateAngleY = -1.5707964f;
+		bodyModel[19].rotateAngleY = 1.5707964f;
 
 		bodyModel[20] = new ModelRendererTurbo(this, 353, 1, textureX, textureY);
 		bodyModel[20].addShapeBox(0, 0, 0, 2, 2, 2, 0, 0, 0, 0, -0.5f, -0.5f, 0, -1, -0.5f, -1, -1, -0.5f, -1, 0, 0, 0, 0, 0, 0, -0.5f, 0, -0.5f, -1.5f, 0, -0.5f);
@@ -416,17 +418,17 @@ public class Model6D extends ModelConverter {
 		bodyModel[95] = new ModelRendererTurbo(this, 121, 41, textureX, textureY);
 		bodyModel[95].addShapeBox(0, 0, 0, 2, 2, 2, 0, -1, -0.5f, -1, -1, -0.5f, -1, -0.5f, -0.5f, 0, 0, 0, 0, -1.5f, 0, -0.5f, -0.5f, 0, -0.5f, 0, 0, 0, 0, 0, 0);
 		bodyModel[95].setRotationPoint(-33.0f, -17.0f, 7.0f);
-		bodyModel[95].rotateAngleY = -3.1415927f;
+		bodyModel[95].rotateAngleY = 3.1415927f;
 
 		bodyModel[96] = new ModelRendererTurbo(this, 209, 41, textureX, textureY);
 		bodyModel[96].addShapeBox(0, 0, 0, 2, 2, 2, 0, 0, 0, 0, -0.5f, -0.5f, 0, -1, -0.5f, -1, -1, -0.5f, -1, 0, 0, 0, 0, 0, 0, -0.5f, 0, -0.5f, -1.5f, 0, -0.5f);
 		bodyModel[96].setRotationPoint(-33.0f, -17.0f, 5.0f);
-		bodyModel[96].rotateAngleY = 1.5707964f;
+		bodyModel[96].rotateAngleY = -1.5707964f;
 
 		bodyModel[97] = new ModelRendererTurbo(this, 457, 41, textureX, textureY);
 		bodyModel[97].addShapeBox(0, 0, 0, 2, 2, 2, 0, -0.5f, -0.5f, 0, 0, 0, 0, -1, -0.5f, -1, -1, -0.5f, -1, 0, 0, 0, 0, 0, 0, -1.5f, 0, -0.5f, -0.5f, 0, -0.5f);
 		bodyModel[97].setRotationPoint(-33.0f, -17.0f, -7.0f);
-		bodyModel[97].rotateAngleY = -1.5707964f;
+		bodyModel[97].rotateAngleY = 1.5707964f;
 
 		bodyModel[98] = new ModelRendererTurbo(this, 209, 49, textureX, textureY);
 		bodyModel[98].addShapeBox(0, 0, 0, 2, 2, 2, 0, -1, -0.5f, -1, -1, -0.5f, -1, 0, 0, 0, -0.5f, -0.5f, 0, -0.5f, 0, -0.5f, -1.5f, 0, -0.5f, 0, 0, 0, 0, 0, 0);
@@ -1335,122 +1337,122 @@ public class Model6D extends ModelConverter {
 		bodyModel[312] = new ModelRendererTurbo(this, 473, 33, textureX, textureY);
 		bodyModel[312].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[312].setRotationPoint(12.13f, -13.0f, 6.0f);
-		bodyModel[312].rotateAngleY = -0.7853982f;
+		bodyModel[312].rotateAngleY = 0.7853982f;
 
 		bodyModel[313] = new ModelRendererTurbo(this, 225, 49, textureX, textureY);
 		bodyModel[313].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[313].setRotationPoint(12.63f, -13.0f, 6.0f);
-		bodyModel[313].rotateAngleY = -0.7853982f;
+		bodyModel[313].rotateAngleY = 0.7853982f;
 
 		bodyModel[314] = new ModelRendererTurbo(this, 49, 73, textureX, textureY);
 		bodyModel[314].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[314].setRotationPoint(13.13f, -13.0f, 6.0f);
-		bodyModel[314].rotateAngleY = -0.7853982f;
+		bodyModel[314].rotateAngleY = 0.7853982f;
 
 		bodyModel[315] = new ModelRendererTurbo(this, 497, 105, textureX, textureY);
 		bodyModel[315].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[315].setRotationPoint(13.63f, -13.0f, 6.0f);
-		bodyModel[315].rotateAngleY = -0.7853982f;
+		bodyModel[315].rotateAngleY = 0.7853982f;
 
 		bodyModel[316] = new ModelRendererTurbo(this, 505, 105, textureX, textureY);
 		bodyModel[316].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[316].setRotationPoint(14.13f, -13.0f, 6.0f);
-		bodyModel[316].rotateAngleY = -0.7853982f;
+		bodyModel[316].rotateAngleY = 0.7853982f;
 
 		bodyModel[317] = new ModelRendererTurbo(this, 313, 113, textureX, textureY);
 		bodyModel[317].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[317].setRotationPoint(14.63f, -13.0f, 6.0f);
-		bodyModel[317].rotateAngleY = -0.7853982f;
+		bodyModel[317].rotateAngleY = 0.7853982f;
 
 		bodyModel[318] = new ModelRendererTurbo(this, 289, 121, textureX, textureY);
 		bodyModel[318].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[318].setRotationPoint(18.63f, -13.0f, 6.75f);
-		bodyModel[318].rotateAngleY = 0.7853982f;
+		bodyModel[318].rotateAngleY = -0.7853982f;
 
 		bodyModel[319] = new ModelRendererTurbo(this, 297, 121, textureX, textureY);
 		bodyModel[319].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[319].setRotationPoint(18.13f, -13.0f, 6.75f);
-		bodyModel[319].rotateAngleY = 0.7853982f;
+		bodyModel[319].rotateAngleY = -0.7853982f;
 
 		bodyModel[320] = new ModelRendererTurbo(this, 305, 121, textureX, textureY);
 		bodyModel[320].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[320].setRotationPoint(17.63f, -13.0f, 6.75f);
-		bodyModel[320].rotateAngleY = 0.7853982f;
+		bodyModel[320].rotateAngleY = -0.7853982f;
 
 		bodyModel[321] = new ModelRendererTurbo(this, 321, 121, textureX, textureY);
 		bodyModel[321].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[321].setRotationPoint(17.13f, -13.0f, 6.75f);
-		bodyModel[321].rotateAngleY = 0.7853982f;
+		bodyModel[321].rotateAngleY = -0.7853982f;
 
 		bodyModel[322] = new ModelRendererTurbo(this, 329, 121, textureX, textureY);
 		bodyModel[322].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[322].setRotationPoint(16.63f, -13.0f, 6.75f);
-		bodyModel[322].rotateAngleY = 0.7853982f;
+		bodyModel[322].rotateAngleY = -0.7853982f;
 
 		bodyModel[323] = new ModelRendererTurbo(this, 369, 121, textureX, textureY);
 		bodyModel[323].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[323].setRotationPoint(16.13f, -13.0f, 6.75f);
-		bodyModel[323].rotateAngleY = 0.7853982f;
+		bodyModel[323].rotateAngleY = -0.7853982f;
 
 		bodyModel[324] = new ModelRendererTurbo(this, 377, 121, textureX, textureY);
 		bodyModel[324].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[324].setRotationPoint(16.13f, -13.0f, -6.75f);
-		bodyModel[324].rotateAngleY = -0.7853982f;
+		bodyModel[324].rotateAngleY = 0.7853982f;
 
 		bodyModel[325] = new ModelRendererTurbo(this, 385, 121, textureX, textureY);
 		bodyModel[325].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[325].setRotationPoint(16.63f, -13.0f, -6.75f);
-		bodyModel[325].rotateAngleY = -0.7853982f;
+		bodyModel[325].rotateAngleY = 0.7853982f;
 
 		bodyModel[326] = new ModelRendererTurbo(this, 393, 121, textureX, textureY);
 		bodyModel[326].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[326].setRotationPoint(17.13f, -13.0f, -6.75f);
-		bodyModel[326].rotateAngleY = -0.7853982f;
+		bodyModel[326].rotateAngleY = 0.7853982f;
 
 		bodyModel[327] = new ModelRendererTurbo(this, 401, 121, textureX, textureY);
 		bodyModel[327].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[327].setRotationPoint(17.63f, -13.0f, -6.75f);
-		bodyModel[327].rotateAngleY = -0.7853982f;
+		bodyModel[327].rotateAngleY = 0.7853982f;
 
 		bodyModel[328] = new ModelRendererTurbo(this, 409, 121, textureX, textureY);
 		bodyModel[328].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[328].setRotationPoint(18.13f, -13.0f, -6.75f);
-		bodyModel[328].rotateAngleY = -0.7853982f;
+		bodyModel[328].rotateAngleY = 0.7853982f;
 
 		bodyModel[329] = new ModelRendererTurbo(this, 417, 121, textureX, textureY);
 		bodyModel[329].addBox(0, 0, 0, 0, 12, 1, 0f);
 		bodyModel[329].setRotationPoint(18.63f, -13.0f, -6.75f);
-		bodyModel[329].rotateAngleY = -0.7853982f;
+		bodyModel[329].rotateAngleY = 0.7853982f;
 
 		bodyModel[330] = new ModelRendererTurbo(this, 425, 121, textureX, textureY);
 		bodyModel[330].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[330].setRotationPoint(14.63f, -13.0f, -6.0f);
-		bodyModel[330].rotateAngleY = 0.7853982f;
+		bodyModel[330].rotateAngleY = -0.7853982f;
 
 		bodyModel[331] = new ModelRendererTurbo(this, 433, 121, textureX, textureY);
 		bodyModel[331].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[331].setRotationPoint(14.13f, -13.0f, -6.0f);
-		bodyModel[331].rotateAngleY = 0.7853982f;
+		bodyModel[331].rotateAngleY = -0.7853982f;
 
 		bodyModel[332] = new ModelRendererTurbo(this, 441, 121, textureX, textureY);
 		bodyModel[332].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[332].setRotationPoint(13.63f, -13.0f, -6.0f);
-		bodyModel[332].rotateAngleY = 0.7853982f;
+		bodyModel[332].rotateAngleY = -0.7853982f;
 
 		bodyModel[333] = new ModelRendererTurbo(this, 449, 121, textureX, textureY);
 		bodyModel[333].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[333].setRotationPoint(13.13f, -13.0f, -6.0f);
-		bodyModel[333].rotateAngleY = 0.7853982f;
+		bodyModel[333].rotateAngleY = -0.7853982f;
 
 		bodyModel[334] = new ModelRendererTurbo(this, 457, 121, textureX, textureY);
 		bodyModel[334].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[334].setRotationPoint(12.63f, -13.0f, -6.0f);
-		bodyModel[334].rotateAngleY = 0.7853982f;
+		bodyModel[334].rotateAngleY = -0.7853982f;
 
 		bodyModel[335] = new ModelRendererTurbo(this, 465, 121, textureX, textureY);
 		bodyModel[335].addBox(0, 0, -1, 0, 12, 1, 0f);
 		bodyModel[335].setRotationPoint(12.13f, -13.0f, -6.0f);
-		bodyModel[335].rotateAngleY = 0.7853982f;
+		bodyModel[335].rotateAngleY = -0.7853982f;
 
 		bodyModel[336] = new ModelRendererTurbo(this, 489, 9, textureX, textureY);
 		bodyModel[336].addBox(0, 0, -1, 7, 0, 1, 0f);
@@ -1555,42 +1557,42 @@ public class Model6D extends ModelConverter {
 		bodyModel[356] = new ModelRendererTurbo(this, 225, 129, textureX, textureY);
 		bodyModel[356].addShapeBox(0, 0, 0, 1, 2, 7, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, -1, 0, 0, -1, -0.75f, 0, 0, 0, 0, 0);
 		bodyModel[356].setRotationPoint(-36.75f, 5.0f, -9.5f);
-		bodyModel[356].rotateAngleY = 0.034906585f;
+		bodyModel[356].rotateAngleY = -0.034906585f;
 
 		bodyModel[357] = new ModelRendererTurbo(this, 249, 129, textureX, textureY);
 		bodyModel[357].addShapeBox(0, 0, 0, 1, 1, 6, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, 0, 0, 0, -1.25f, -0.75f, 0, -1.25f, -1.25f, 0, 0, 0.5f, 0, 0);
 		bodyModel[357].setRotationPoint(-36.75f, 7.0f, -8.5f);
-		bodyModel[357].rotateAngleY = 0.034906585f;
+		bodyModel[357].rotateAngleY = -0.034906585f;
 
 		bodyModel[358] = new ModelRendererTurbo(this, 265, 129, textureX, textureY);
 		bodyModel[358].addShapeBox(0, 0, -7, 1, 2, 7, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, -1, -0.75f, 0, -1);
 		bodyModel[358].setRotationPoint(-36.75f, 5.0f, 9.5f);
-		bodyModel[358].rotateAngleY = -0.034906585f;
+		bodyModel[358].rotateAngleY = 0.034906585f;
 
 		bodyModel[359] = new ModelRendererTurbo(this, 305, 129, textureX, textureY);
 		bodyModel[359].addShapeBox(0, 0, -7, 1, 1, 6, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, 0, 0.5f, 0, 0, -1.25f, 0, 0, -0.75f, 0, -1.25f, 0, 0, -1.25f);
 		bodyModel[359].setRotationPoint(-36.75f, 7.0f, 9.5f);
-		bodyModel[359].rotateAngleY = -0.034906585f;
+		bodyModel[359].rotateAngleY = 0.034906585f;
 
 		bodyModel[360] = new ModelRendererTurbo(this, 465, 129, textureX, textureY);
 		bodyModel[360].addShapeBox(0, 0, 0, 1, 2, 7, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, -1, -0.75f, 0, -1, 0, 0, 0, -0.75f, 0, 0);
 		bodyModel[360].setRotationPoint(52.75f, 5.0f, -9.5f);
-		bodyModel[360].rotateAngleY = -0.034906585f;
+		bodyModel[360].rotateAngleY = 0.034906585f;
 
 		bodyModel[361] = new ModelRendererTurbo(this, 489, 129, textureX, textureY);
 		bodyModel[361].addShapeBox(0, 0, 0, 1, 1, 6, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, 0, -0.75f, 0, -1.25f, 0, 0, -1.25f, 0.5f, 0, 0, -1.25f, 0, 0);
 		bodyModel[361].setRotationPoint(52.75f, 7.0f, -8.5f);
-		bodyModel[361].rotateAngleY = -0.034906585f;
+		bodyModel[361].rotateAngleY = 0.034906585f;
 
 		bodyModel[362] = new ModelRendererTurbo(this, 1, 137, textureX, textureY);
 		bodyModel[362].addShapeBox(0, 0, -7, 1, 2, 7, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, -1, 0, 0, -1);
 		bodyModel[362].setRotationPoint(52.75f, 5.0f, 9.5f);
-		bodyModel[362].rotateAngleY = 0.034906585f;
+		bodyModel[362].rotateAngleY = -0.034906585f;
 
 		bodyModel[363] = new ModelRendererTurbo(this, 25, 137, textureX, textureY);
 		bodyModel[363].addShapeBox(0, 0, -7, 1, 1, 6, 0, -0.75f, 0, 0, 0, 0, 0, -0.75f, 0, 0, 0, 0, 0, -1.25f, 0, 0, 0.5f, 0, 0, 0, 0, -1.25f, -0.75f, 0, -1.25f);
 		bodyModel[363].setRotationPoint(52.75f, 7.0f, 9.5f);
-		bodyModel[363].rotateAngleY = 0.034906585f;
+		bodyModel[363].rotateAngleY = -0.034906585f;
 
 		bodyModel[364] = new ModelRendererTurbo(this, 201, 97, textureX, textureY);
 		bodyModel[364].addShapeBox(0, 0, 0, 1, 2, 3, 0, 0, 0, 0, -0.75f, 0, 0, -0.75f, 0, 0, 0, 0, 0, 0, 0, 0, -0.75f, 0, 0, -0.75f, 0, 0, 0, 0, 0);
@@ -2012,79 +2014,79 @@ public class Model6D extends ModelConverter {
 		bodyModel[468].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[468].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[468].rotateAngleX = 0.34906584f;
-		bodyModel[468].rotateAngleY = -4.3196898f;
+		bodyModel[468].rotateAngleY = 4.3196898f;
 
 		bodyModel[469] = new ModelRendererTurbo(this, 313, 65, textureX, textureY);
 		bodyModel[469].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[469].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[469].rotateAngleX = 0.34906584f;
-		bodyModel[469].rotateAngleY = -1.1780972f;
+		bodyModel[469].rotateAngleY = 1.1780972f;
 
 		bodyModel[470] = new ModelRendererTurbo(this, 9, 153, textureX, textureY);
 		bodyModel[470].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[470].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[470].rotateAngleX = 0.34906584f;
-		bodyModel[470].rotateAngleY = -2.7488935f;
+		bodyModel[470].rotateAngleY = 2.7488935f;
 
 		bodyModel[471] = new ModelRendererTurbo(this, 25, 153, textureX, textureY);
 		bodyModel[471].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[471].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[471].rotateAngleX = 0.34906584f;
-		bodyModel[471].rotateAngleY = 0.3926991f;
+		bodyModel[471].rotateAngleY = -0.3926991f;
 
 		bodyModel[472] = new ModelRendererTurbo(this, 41, 153, textureX, textureY);
 		bodyModel[472].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[472].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[472].rotateAngleX = 0.34906584f;
-		bodyModel[472].rotateAngleY = -3.5342917f;
+		bodyModel[472].rotateAngleY = 3.5342917f;
 
 		bodyModel[473] = new ModelRendererTurbo(this, 57, 153, textureX, textureY);
 		bodyModel[473].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[473].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[473].rotateAngleX = 0.34906584f;
-		bodyModel[473].rotateAngleY = -0.3926991f;
+		bodyModel[473].rotateAngleY = 0.3926991f;
 
 		bodyModel[474] = new ModelRendererTurbo(this, 73, 153, textureX, textureY);
 		bodyModel[474].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[474].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[474].rotateAngleX = 0.34906584f;
-		bodyModel[474].rotateAngleY = -1.9634954f;
+		bodyModel[474].rotateAngleY = 1.9634954f;
 
 		bodyModel[475] = new ModelRendererTurbo(this, 89, 153, textureX, textureY);
 		bodyModel[475].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[475].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[475].rotateAngleX = 0.34906584f;
-		bodyModel[475].rotateAngleY = 1.1780972f;
+		bodyModel[475].rotateAngleY = -1.1780972f;
 
 		bodyModel[476] = new ModelRendererTurbo(this, 105, 153, textureX, textureY);
 		bodyModel[476].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[476].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[476].rotateAngleX = 0.34906584f;
-		bodyModel[476].rotateAngleY = -3.9269907f;
+		bodyModel[476].rotateAngleY = 3.9269907f;
 
 		bodyModel[477] = new ModelRendererTurbo(this, 121, 153, textureX, textureY);
 		bodyModel[477].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[477].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[477].rotateAngleX = 0.34906584f;
-		bodyModel[477].rotateAngleY = -0.7853982f;
+		bodyModel[477].rotateAngleY = 0.7853982f;
 
 		bodyModel[478] = new ModelRendererTurbo(this, 137, 153, textureX, textureY);
 		bodyModel[478].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[478].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[478].rotateAngleX = 0.34906584f;
-		bodyModel[478].rotateAngleY = -2.3561945f;
+		bodyModel[478].rotateAngleY = 2.3561945f;
 
 		bodyModel[479] = new ModelRendererTurbo(this, 153, 153, textureX, textureY);
 		bodyModel[479].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[479].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[479].rotateAngleX = 0.34906584f;
-		bodyModel[479].rotateAngleY = 0.7853982f;
+		bodyModel[479].rotateAngleY = -0.7853982f;
 
 		bodyModel[480] = new ModelRendererTurbo(this, 169, 153, textureX, textureY);
 		bodyModel[480].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[480].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[480].rotateAngleX = 0.34906584f;
-		bodyModel[480].rotateAngleY = -3.1415927f;
+		bodyModel[480].rotateAngleY = 3.1415927f;
 
 		bodyModel[481] = new ModelRendererTurbo(this, 185, 153, textureX, textureY);
 		bodyModel[481].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
@@ -2095,13 +2097,13 @@ public class Model6D extends ModelConverter {
 		bodyModel[482].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[482].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[482].rotateAngleX = 0.34906584f;
-		bodyModel[482].rotateAngleY = -1.5707964f;
+		bodyModel[482].rotateAngleY = 1.5707964f;
 
 		bodyModel[483] = new ModelRendererTurbo(this, 217, 153, textureX, textureY);
 		bodyModel[483].addBox(0, 0, -0.5f, 5, 0, 1, 0f);
 		bodyModel[483].setRotationPoint(-21.0f, -16.0f, 0.0f);
 		bodyModel[483].rotateAngleX = 0.34906584f;
-		bodyModel[483].rotateAngleY = 1.5707964f;
+		bodyModel[483].rotateAngleY = -1.5707964f;
 
 		bodyModel[484] = new ModelRendererTurbo(this, 329, 153, textureX, textureY);
 		bodyModel[484].addShapeBox(-5, 0, -1.25f, 10, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.75f, 0, 0, -0.75f, 0, -0.75f, 0, 0, -0.75f, 0, 0, -0.75f, -0.75f, 0, -0.75f, -0.75f);
@@ -2266,7 +2268,7 @@ public class Model6D extends ModelConverter {
 		bodyModel[524] = new ModelRendererTurbo(this, 481, 161, textureX, textureY);
 		bodyModel[524].addShapeBox(-2.5f, 0, -2.5f, 5, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.75f, 0, 0, -0.75f, 0, 0, -0.75f, 0, 0, -0.75f, 0);
 		bodyModel[524].setRotationPoint(30.0f, -5.25f, -1.0f);
-		bodyModel[524].rotateAngleY = -0.54105204f;
+		bodyModel[524].rotateAngleY = 0.54105204f;
 
 		bodyModel[525] = new ModelRendererTurbo(this, 49, 169, textureX, textureY);
 		bodyModel[525].addShapeBox(0, 0, 0, 1, 10, 1, 0, -0.25f, 0, -0.25f, -0.25f, 0, -0.25f, -0.25f, 0, -0.25f, -0.25f, 0, -0.25f, -0.25f, 0, -0.25f, -0.25f, 0, -0.25f, -0.25f, 0, -0.25f, -0.25f, 0, -0.25f);
@@ -2494,29 +2496,29 @@ public class Model6D extends ModelConverter {
 		bodyModel[578].addShapeBox(0.75f, 0, -0.25f, 0, 1, 1, 0, 0.12f, 0, 0, -0.12f, 0, 0, 0, 0, -0.5f, 0, 0, -0.5f, 0.12f, -0.25f, 0, -0.12f, -0.25f, 0, 0, -0.25f, -0.5f, 0, -0.25f, -0.5f);
 		bodyModel[578].setRotationPoint(21.75f, -15.9f, -3.25f);
 		bodyModel[578].rotateAngleX = 0.4537856f;
-		bodyModel[578].rotateAngleY = -0.62831855f;
+		bodyModel[578].rotateAngleY = 0.62831855f;
 
 		bodyModel[579] = new ModelRendererTurbo(this, 217, 177, textureX, textureY);
 		bodyModel[579].addShapeBox(-0.25f, 0, -0.5f, 1, 1, 1, 0, 0, -0.3f, -0.3f, 0, -0.3f, -0.3f, 0, -0.3f, -0.3f, 0, -0.3f, -0.3f, 0, -0.3f, -0.3f, 0, -0.3f, -0.3f, 0, -0.3f, -0.3f, 0, -0.3f, -0.3f);
 		bodyModel[579].setRotationPoint(21.75f, -16.4f, -3.25f);
-		bodyModel[579].rotateAngleY = -0.6457718f;
+		bodyModel[579].rotateAngleY = 0.6457718f;
 
 		bodyModel[580] = new ModelRendererTurbo(this, 377, 17, textureX, textureY);
 		bodyModel[580].addShapeBox(0.75f, 0, -0.25f, 0, 1, 1, 0, 0.12f, 0, 0, -0.12f, 0, 0, 0, 0, -0.5f, 0, 0, -0.5f, 0.12f, -0.25f, 0, -0.12f, -0.25f, 0, 0, -0.25f, -0.5f, 0, -0.25f, -0.5f);
 		bodyModel[580].setRotationPoint(21.75f, -15.9f, -3.25f);
 		bodyModel[580].rotateAngleX = 2.5481808f;
-		bodyModel[580].rotateAngleY = -0.62831855f;
+		bodyModel[580].rotateAngleY = 0.62831855f;
 
 		bodyModel[581] = new ModelRendererTurbo(this, 409, 17, textureX, textureY);
 		bodyModel[581].addShapeBox(0.75f, 0, -0.25f, 0, 1, 1, 0, 0.12f, 0, 0, -0.12f, 0, 0, 0, 0, -0.5f, 0, 0, -0.5f, 0.12f, -0.25f, 0, -0.12f, -0.25f, 0, 0, -0.25f, -0.5f, 0, -0.25f, -0.5f);
 		bodyModel[581].setRotationPoint(21.75f, -15.9f, -3.25f);
 		bodyModel[581].rotateAngleX = 4.6425757f;
-		bodyModel[581].rotateAngleY = -0.62831855f;
+		bodyModel[581].rotateAngleY = 0.62831855f;
 
 		bodyModel[582] = new ModelRendererTurbo(this, 225, 177, textureX, textureY);
 		bodyModel[582].addShapeBox(-0.25f, 0, -0.5f, 1, 1, 1, 0, 0, -0.3f, -0.3f, -0.25f, -0.3f, -0.3f, -0.25f, -0.3f, -0.3f, 0, -0.3f, -0.3f, 0, 0, -0.375f, -0.75f, 0, -0.375f, -0.75f, 0, -0.375f, 0, 0, -0.375f);
 		bodyModel[582].setRotationPoint(21.75f, -16.0f, -3.25f);
-		bodyModel[582].rotateAngleY = -0.6457718f;
+		bodyModel[582].rotateAngleY = 0.6457718f;
 
 		bodyModel[583] = new ModelRendererTurbo(this, 233, 177, textureX, textureY);
 		bodyModel[583].addShapeBox(0, 0, 0, 1, 1, 2, 0, 0, 0, 0, -0.25f, 0, 0, -0.25f, 0, -0.25f, 0, 0, -0.25f, 0, -0.25f, 0, -0.25f, -0.25f, 0, -0.25f, -0.25f, -0.25f, 0, -0.25f, -0.25f);
@@ -2586,7 +2588,7 @@ public class Model6D extends ModelConverter {
 		bodyModel[597] = new ModelRendererTurbo(this, 265, 1, textureX, textureY);
 		bodyModel[597].addShapeBox(-1, 0, 0, 2, 1, 0, 0, -0.02f, 0.75f, 0, 0.15f, -0.25f, 0, 0.15f, -0.25f, 0, -0.02f, 0.75f, 0, 0.15f, -1.25f, 0, -0.02f, -0.25f, 0, -0.02f, -0.25f, 0, 0.15f, -1.25f, 0);
 		bodyModel[597].setRotationPoint(24.5f, -10.5f, -4.63f);
-		bodyModel[597].rotateAngleZ = -1.5707964f;
+		bodyModel[597].rotateAngleZ = 1.5707964f;
 
 		bodyModel[598] = new ModelRendererTurbo(this, 393, 177, textureX, textureY);
 		bodyModel[598].addShapeBox(0, 0, 0, 2, 2, 0, 0, -0.5f, 0, 0, -0.375f, -0.375f, 0, -0.375f, -0.375f, 0, -0.5f, 0, 0, -0.5f, -1.725f, 0, -0.575f, -1.425f, 0, -0.575f, -1.425f, 0, -0.5f, -1.725f, 0);
@@ -2631,7 +2633,7 @@ public class Model6D extends ModelConverter {
 		bodyModel[607] = new ModelRendererTurbo(this, 313, 1, textureX, textureY);
 		bodyModel[607].addShapeBox(-1, 0, 0, 2, 1, 0, 0, -0.02f, 0.75f, 0, 0.15f, -0.25f, 0, 0.15f, -0.25f, 0, -0.02f, 0.75f, 0, 0.15f, -1.25f, 0, -0.02f, -0.25f, 0, -0.02f, -0.25f, 0, 0.15f, -1.25f, 0);
 		bodyModel[607].setRotationPoint(24.5f, -10.5f, 4.63f);
-		bodyModel[607].rotateAngleZ = -1.5707964f;
+		bodyModel[607].rotateAngleZ = 1.5707964f;
 
 		bodyModel[608] = new ModelRendererTurbo(this, 1, 29, textureX, textureY);
 		bodyModel[608].addShapeBox(0, 0, 0, 4, 2, 1, 0, 0, 0, -0.75f, 0, 0, -0.75f, 0, 0, 0, 0, 0, 0, 0, 0, -0.75f, 0, 0, -0.75f, 0, 0, 0, 0, 0, 0);
