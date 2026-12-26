@@ -42,6 +42,7 @@ public class EntityLocoDiesel6D_SM42 extends DieselTrain {
     private static final String[][] TEXTURES = {
             {"SM42-907", "6D_SM42-907"},
             {"Orlen PetroTank", "6D_Orlen_PetroTank"},
+            {"Orlen KolTrans", "6D_Orlen_KolTrans"},
     };
 
     // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)
