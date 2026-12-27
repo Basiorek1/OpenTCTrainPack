@@ -41,6 +41,8 @@ public class EntityLocoDiesel6D_SM42 extends DieselTrain {
     // NOWE DOPISUJ TYLKO NA KONCU
     private static final String[][] TEXTURES = {
             {"SM42-907", "6D_SM42-907"},
+            {"SM42-342", "6D_SM42-342"},
+            {"PKP Intercity", "6D_PKPIC"},
             {"Orlen PetroTank", "6D_Orlen_PetroTank"},
             {"Orlen KolTrans", "6D_Orlen_KolTrans"},
     };

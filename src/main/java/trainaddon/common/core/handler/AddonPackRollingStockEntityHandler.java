@@ -214,7 +214,7 @@ public class AddonPackRollingStockEntityHandler
                 AddonRollingStockItems.minecart101D_SU42.item,
                 new TrainRecord("PKP 101D SU42", EntityLocoDiesel101D_SU42.class, AddonRollingStockItems.minecart101D_SU42.item,
                         EnumTrainType.Diesel, 7.4, EntityLocoDiesel101D_SU42.SKINS, 12)
-                        .setMHP(800).setMaxSpeed(100).setFuelConsumption(15).setTankCapacity(3000)
+                        .setMHP(800).setMaxSpeed(90).setFuelConsumption(15).setTankCapacity(3000)
                         .setHeatingTime(150).setAccelerationRate(0.5).setBrakeRate(0.9).setBogieLocoPosition(-3.4),
                 Instance()
         );
