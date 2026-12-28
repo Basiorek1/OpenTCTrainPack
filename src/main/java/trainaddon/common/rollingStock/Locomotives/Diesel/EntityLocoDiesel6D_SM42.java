@@ -45,6 +45,7 @@ public class EntityLocoDiesel6D_SM42 extends DieselTrain {
             {"PKP Intercity", "6D_PKPIC"},
             {"Orlen PetroTank", "6D_Orlen_PetroTank"},
             {"Orlen KolTrans", "6D_Orlen_KolTrans"},
+            {"CIECH Cargo", "6D_CiechCargo"},
     };
 
     // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)

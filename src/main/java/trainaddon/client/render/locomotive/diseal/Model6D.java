@@ -20,8 +20,7 @@ public class Model6D extends ModelConverter {
 	private int textureX = 512;
 	private int textureY = 512;
 
-	// ===== WOZKI (Model6D_Bogie) =====
-	// tekstura wozka: assets/opentc/textures/trains/Locomotives/Diesel/6D_/6D_Bogie.png
+	// ===== WOZKI (Model6D_Bogie + tekstura z folderu 6D_) =====
 	private static final ResourceLocation BOGIE_TEXTURE = new ResourceLocation(Info.modID,
 			"textures/trains/Locomotives/Diesel/6D_/6D_Bogie.png");
 	private static final float BOGIE_FRONT_X = 2.21875F;  // czop przedni x=35.5 -> 35.5/16
@@ -30,7 +29,7 @@ public class Model6D extends ModelConverter {
 	private final Model6D_Bogie bogie = new Model6D_Bogie();
 
 	public Model6D(){
-		bodyModel = new ModelRendererTurbo[663];
+		bodyModel = new ModelRendererTurbo[664];
 		//
 		bodyModel[0] = new ModelRendererTurbo(this, 1, 1, textureX, textureY);
 		bodyModel[0].addBox(0, 0, 0, 63, 3, 22, 0f);
@@ -2859,6 +2858,11 @@ public class Model6D extends ModelConverter {
 		bodyModel[662] = new ModelRendererTurbo(this, 234, 4, textureX, textureY);
 		bodyModel[662].addBox(-1, 0, -1, 2, 1, 2, 0f);
 		bodyModel[662].setRotationPoint(-18.5f, 2.0f, 0.0f);
+
+		bodyModel[663] = new ModelRendererTurbo(this, 457, 41, textureX, textureY);
+		bodyModel[663].addShapeBox(0, 0, 0, 2, 2, 2, 0, 0, 0, 0, -0.5f, -0.5f, 0, -1, -0.5f, -1, -1, -0.5f, -1, 0, 0, 0, 0, 0, 0, -0.5f, 0, -0.5f, -1.5f, 0, -0.5f);
+		bodyModel[663].setRotationPoint(-33.0f, -17.0f, 5.0f);
+		bodyModel[663].rotateAngleY = 1.5707964f;
 
 		flipAll();
 	}
