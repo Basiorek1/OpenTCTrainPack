@@ -117,13 +117,13 @@ public class EntityLocoElectricEP08 extends ElectricTrain {
                         texturePath = "textures/trains/Locomotives/Electric/4E_/EP08_PKPIC3";
                         break;
                     case "skin23":
-                        texturePath = "textures/trains/Locomotives/Electric/4E_/EP08_PKPIC3_zez";
+                        texturePath = "textures/trains/Locomotives/Electric/4E_/EP08_PKPIC3_ZEZ";
                         break;
                     case "skin24":
                         texturePath = "textures/trains/Locomotives/Electric/4E_/EP08_PKPIC4";
                         break;
                     case "skin25":
-                        texturePath = "textures/trains/Locomotives/Electric/4E_/EP08_PKPIC4_zez";
+                        texturePath = "textures/trains/Locomotives/Electric/4E_/EP08_PKPIC4_ZEZ";
                         break;
                     case "skin26":
                         texturePath = "textures/trains/Locomotives/Electric/4E_/EP08_Swinia";
