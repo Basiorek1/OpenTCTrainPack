@@ -16,18 +16,20 @@ DATA=$(stat -f %Sm -t '%Y-%m-%d' "$SRC")
 DZIEN=$(stat -f %Sm -t '%d.%m.%Y' "$SRC")
 GODZ=$(stat -f %Sm -t '%H:%M' "$SRC")
 
-mkdir -p wydania
-N=1
-while [ -f "wydania/OpenTCTrainPack-$DATA-$(printf %02d $N).jar" ]; do N=$((N+1)); done
-NN=$(printf %02d $N)
-OUT="wydania/OpenTCTrainPack-$DATA-$NN.jar"
-cp -p "$SRC" "$OUT"
+C=$(grep -c "^$DATA" wyslane.txt 2>/dev/null)
+NN=$(printf %02d $(( ${C:-0} + 1 )))
+
+OUT="${TMPDIR:-/tmp}/OpenTCTrainPack-$DATA-$NN.jar"
+cp "$SRC" "$OUT"
 
 SIZE=$(wc -c < "$OUT" | tr -d ' ')
-[ "$SIZE" -le 9500000 ] || { echo "Plik ma $SIZE B - za duzy na Discorda"; exit 1; }
+[ "$SIZE" -le 9500000 ] || { rm -f "$OUT"; echo "Plik ma $SIZE B - za duzy na Discorda"; exit 1; }
 
 echo "=== Wysylam: $DZIEN $GODZ - Build testowy #$NN ==="
-curl -sS --fail -F "payload_json={\"content\":\"$DZIEN $GODZ\\n**Build testowy #$NN**\"}" -F "file=@$OUT" "$WEBHOOK" >/dev/null \
-  || { echo "WYSYLANIE NIE WYSZLO"; exit 1; }
+curl -sS --fail -F "payload_json={\"content\":\"$DZIEN $GODZ\\n**Build testowy #$NN**\"}" -F "file=@$OUT" "$WEBHOOK" >/dev/null
+WYNIK=$?
+rm -f "$OUT"
+[ $WYNIK -eq 0 ] || { echo "WYSYLANIE NIE WYSZLO"; exit 1; }
 
+echo "$DATA $NN $GODZ" >> wyslane.txt
 echo "Gotowe: $DZIEN $GODZ - Build testowy #$NN"
