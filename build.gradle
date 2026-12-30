@@ -49,7 +49,7 @@ def commonManifest = {
     attributes FMLAT: "oc_at.cfg"
 }
 
-version = "1.0.0"
+version = config.modVersion
 group= "src.trainaddon" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = "FoxTC_Addon-OpenTC Train Pack"
 
