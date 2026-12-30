@@ -39,3 +39,6 @@ runserver
 run_server/
 
 gradle.properties
+
+webhook.txt
+wydania/
