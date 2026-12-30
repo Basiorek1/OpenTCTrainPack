@@ -22,13 +22,22 @@ public class EntityPassenger111A extends AbstractPassengerCar {
     // kazda linijka = 1 malowanie (Skin16, Skin17, ...)
     // NOWE DOPISUJ TYLKO NA KONCU
     private static final String[][] TEXTURES = {
-            {"PKP Intercity",            "111A-PKPIC1"},
-            {"PKP Zielone",              "111A-Zielony1"},
-            {"PKP Zielone (koniec)",     "111A-Zielony1-Koniec"},
-            {"PKP Oliwkowe 1",           "111A-Oliwkowy1"},
-            {"PKP Oliwkowe 1 (koniec)",  "111A-Oliwkowy1-Koniec"},
-            {"PKP Oliwkowe 2",           "111A-Oliwkowy2"},
-            {"PKP Oliwkowe 2 (koniec)",  "111A-Oliwkowy2-Koniec"},
+            {"PKP Intercity", "111A-PKPIC1"},
+            {"PKP Intercity - koniec składu", "111A-PKPIC1-Koniec"},
+            {"PKP Zielone", "111A-Zielony1"},
+            {"PKP Intercity MOD", "111A-PKPICMOD"},
+            {"PKP Intercity MOD - koniec składu", "111A-PKPICMOD-Koniec"},
+            {"PKP Zielone - koniec składu", "111A-Zielony1-Koniec"},
+            {"PKP Zielone MOD", "111A-ZielonyMOD"},
+            {"PKP Zielone MOD - koniec składu", "111A-ZielonyMOD-Koniec"},
+            {"PKP Oliwkowe 1", "111A-Oliwkowy1"},
+            {"PKP Oliwkowe 1 - koniec składu", "111A-Oliwkowy1-Koniec"},
+            {"PKP Oliwkowe 2", "111A-Oliwkowy2"},
+            {"PKP Oliwkowe 2 - koniec składu", "111A-Oliwkowy2-Koniec"},
+            {"SSKL | RMF FM", "111A-RMF"},
+            {"SSKL | RMF FM - koniec składu", "111A-RMF-Koniec"},
+            {"MO [FIKCJA]", "111A-MO"},
+            {"MO [FIKCJA] - koniec składu", "111A-MO-Koniec"},
     };
 
     // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)

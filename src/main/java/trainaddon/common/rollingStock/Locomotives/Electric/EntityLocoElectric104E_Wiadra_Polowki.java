@@ -41,6 +41,7 @@ public class EntityLocoElectric104E_Wiadra_Polowki extends ElectricTrain {
             {"Railjet",    "104E_Wiadra_Polowki_Railjet"},
             {"SP Cargo",   "104E_Wiadra_Polowki_SPCARGO"},
             {"PKP Cargo",  "104E_Wiadra_Polowki_PKPCARGO"},
+            {"SSKL | RMF FM",  "104E_Wiadra_Polowki_SSKLRMF"},
     };
 
     // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)
