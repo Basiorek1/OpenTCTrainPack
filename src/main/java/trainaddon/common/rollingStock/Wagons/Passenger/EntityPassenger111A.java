@@ -25,9 +25,9 @@ public class EntityPassenger111A extends AbstractPassengerCar {
             {"PKP Intercity", "111A-PKPIC1"},
             {"PKP Intercity - koniec składu", "111A-PKPIC1-Koniec"},
             {"PKP Zielone", "111A-Zielony1"},
+            {"PKP Zielone - koniec składu", "111A-Zielony1-Koniec"},
             {"PKP Intercity MOD", "111A-PKPICMOD"},
             {"PKP Intercity MOD - koniec składu", "111A-PKPICMOD-Koniec"},
-            {"PKP Zielone - koniec składu", "111A-Zielony1-Koniec"},
             {"PKP Zielone MOD", "111A-ZielonyMOD"},
             {"PKP Zielone MOD - koniec składu", "111A-ZielonyMOD-Koniec"},
             {"PKP Oliwkowe 1", "111A-Oliwkowy1"},
@@ -62,18 +62,20 @@ public class EntityPassenger111A extends AbstractPassengerCar {
 
     // miejsca: (id, wzdluz wagonu, wysokosc, w bok, rola)
     // jedno entity: 0 = srodek wagonu, po jednym miejscu na kazdy z 9 przedzialow
+    // w bok: -0.2 = srodek przedzialu (model obrocony 180 st., os odwrocona)
+    // wysokosc: -0.25 = glowa na wysokosci luster
     @Override
     protected SeatDefinition[] getSeatDefinitions() {
         return new SeatDefinition[] {
-                new SeatDefinition("przedzial_1", -2.8F, 0.0F, 0.2F, SeatRole.PASSENGER),
-                new SeatDefinition("przedzial_2", -2.1F, 0.0F, 0.2F, SeatRole.PASSENGER),
-                new SeatDefinition("przedzial_3", -1.4F, 0.0F, 0.2F, SeatRole.PASSENGER),
-                new SeatDefinition("przedzial_4", -0.7F, 0.0F, 0.2F, SeatRole.PASSENGER),
-                new SeatDefinition("przedzial_5",  0.0F, 0.0F, 0.2F, SeatRole.PASSENGER),
-                new SeatDefinition("przedzial_6",  0.7F, 0.0F, 0.2F, SeatRole.PASSENGER),
-                new SeatDefinition("przedzial_7",  1.4F, 0.0F, 0.2F, SeatRole.PASSENGER),
-                new SeatDefinition("przedzial_8",  2.1F, 0.0F, 0.2F, SeatRole.PASSENGER),
-                new SeatDefinition("przedzial_9",  2.8F, 0.0F, 0.2F, SeatRole.PASSENGER)
+                new SeatDefinition("przedzial_1", -2.8F, -0.18F, -0.2F, SeatRole.PASSENGER),
+                new SeatDefinition("przedzial_2", -2.1F, -0.18F, -0.2F, SeatRole.PASSENGER),
+                new SeatDefinition("przedzial_3", -1.4F, -0.18F, -0.2F, SeatRole.PASSENGER),
+                new SeatDefinition("przedzial_4", -0.7F, -0.18F, -0.2F, SeatRole.PASSENGER),
+                new SeatDefinition("przedzial_5",  0.0F, -0.18F, -0.2F, SeatRole.PASSENGER),
+                new SeatDefinition("przedzial_6",  0.7F, -0.18F, -0.2F, SeatRole.PASSENGER),
+                new SeatDefinition("przedzial_7",  1.4F, -0.18F, -0.2F, SeatRole.PASSENGER),
+                new SeatDefinition("przedzial_8",  2.1F, -0.18F, -0.2F, SeatRole.PASSENGER),
+                new SeatDefinition("przedzial_9",  2.8F, -0.18F, -0.2F, SeatRole.PASSENGER)
         };
     }
 
