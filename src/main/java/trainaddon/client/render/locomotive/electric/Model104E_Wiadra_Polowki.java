@@ -1,5 +1,5 @@
 //FMT-Marker DFM-1.0
-//Creator: Unregistered Account
+//Creator: CatFan18
 
 package trainaddon.client.render.locomotive.electric;
 
@@ -1119,33 +1119,33 @@ public class Model104E_Wiadra_Polowki extends ModelConverter {
 		bodyModel[266].addShapeBox(0, 0, 0, 8, 1, 1, 0, -7, 0, -1, 0, 0, -1, 0, 0, 0, -7, 0, 0, -7, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0);
 		bodyModel[266].setRotationPoint(34.6625f, -20.0f, -1.5f);
 
-		bodyModel[267] = new ModelRendererTurbo(this, 173, 38, textureX, textureY);
-		bodyModel[267].addShapeBox(0, 0, 0, 8, 1, 1, 0, -7, 0, 0, 0, 0, 0, 0, 0, 0, -7, 0, 0, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0);
-		bodyModel[267].setRotationPoint(34.6625f, -20.0f, -0.5f);
+		bodyModel[267] = new ModelRendererTurbo(this, 126, 111, textureX, textureY);
+		bodyModel[267].addBox(0, 0, 0, 3, 2, 3, 0f);
+		bodyModel[267].setRotationPoint(39.6625f, -18.5f, -1.5f);
 
-		bodyModel[268] = new ModelRendererTurbo(this, 230, 53, textureX, textureY);
-		bodyModel[268].addShapeBox(0, 0, 0, 8, 1, 1, 0, -8, 0, 0, -1, 0, 0, 0, 0, -1, -7, 0, -1, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0, -7, 0.5f, 0);
-		bodyModel[268].setRotationPoint(34.6625f, -20.0f, 0.5f);
+		bodyModel[268] = new ModelRendererTurbo(this, 173, 38, textureX, textureY);
+		bodyModel[268].addShapeBox(0, 0, 0, 8, 1, 1, 0, -7, 0, 0, 0, 0, 0, 0, 0, 0, -7, 0, 0, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0);
+		bodyModel[268].setRotationPoint(34.6625f, -20.0f, -0.5f);
 
-		bodyModel[269] = new ModelRendererTurbo(this, 48, 109, textureX, textureY);
-		bodyModel[269].addShapeBox(0, 0, 0, 8, 1, 1, 0, 0, 0, -1, -7, 0, -1, -7, 0, 0, 0, 0, 0, 0, 0.5f, 0, -7, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0);
-		bodyModel[269].setRotationPoint(-41.0375f, -20.0f, -1.5f);
+		bodyModel[269] = new ModelRendererTurbo(this, 230, 53, textureX, textureY);
+		bodyModel[269].addShapeBox(0, 0, 0, 8, 1, 1, 0, -7, 0, 0, 0, 0, 0, 0, 0, -1, -8, 0, -1, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0, -7, 0.5f, 0);
+		bodyModel[269].setRotationPoint(34.6625f, -20.0f, 0.5f);
 
-		bodyModel[270] = new ModelRendererTurbo(this, 210, 37, textureX, textureY);
-		bodyModel[270].addShapeBox(0, 0, 0, 8, 1, 1, 0, 0, 0, 0, -7, 0, 0, -7, 0, 0, 0, 0, 0, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0);
-		bodyModel[270].setRotationPoint(-41.0375f, -20.0f, -0.5f);
+		bodyModel[270] = new ModelRendererTurbo(this, 48, 109, textureX, textureY);
+		bodyModel[270].addShapeBox(0, 0, 0, 8, 1, 1, 0, 0, 0, -1, -7, 0, -1, -7, 0, 0, 0, 0, 0, 0, 0.5f, 0, -7, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0);
+		bodyModel[270].setRotationPoint(-41.0375f, -20.0f, -1.5f);
 
-		bodyModel[271] = new ModelRendererTurbo(this, 0, 19, textureX, textureY);
-		bodyModel[271].addShapeBox(0, 0, 0, 8, 1, 1, 0, 0, 0, 0, -7, 0, 0, -7, 0, -1, 0, 0, -1, 0, 0.5f, 0, 0, 0.5f, 0, -7, 0.5f, 0, 0, 0.5f, 0);
-		bodyModel[271].setRotationPoint(-41.0375f, -20.0f, 0.5f);
+		bodyModel[271] = new ModelRendererTurbo(this, 210, 37, textureX, textureY);
+		bodyModel[271].addShapeBox(0, 0, 0, 8, 1, 1, 0, 0, 0, 0, -7, 0, 0, -7, 0, 0, 0, 0, 0, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0, 0, 0.5f, 0);
+		bodyModel[271].setRotationPoint(-41.0375f, -20.0f, -0.5f);
 
-		bodyModel[272] = new ModelRendererTurbo(this, 171, 111, textureX, textureY); // Box 14cp
-		bodyModel[272].addShapeBox(0, 0, 0, 1, 2, 3, 0, 0, -0.2f, 0, 0, -0.2f, 0, 0, -0.2f, 0, 0, -0.2f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-		bodyModel[272].setRotationPoint(-41.0375f, -18.7f, -1.5f);
+		bodyModel[272] = new ModelRendererTurbo(this, 0, 19, textureX, textureY);
+		bodyModel[272].addShapeBox(0, 0, 0, 8, 1, 1, 0, 0, 0, 0, -7, 0, 0, -7, 0, -1, 0, 0, -1, 0, 0.5f, 0, 0, 0.5f, 0, -7, 0.5f, 0, 0, 0.5f, 0);
+		bodyModel[272].setRotationPoint(-41.0375f, -20.0f, 0.5f);
 
-		bodyModel[273] = new ModelRendererTurbo(this, 126, 111, textureX, textureY);
+		bodyModel[273] = new ModelRendererTurbo(this, 171, 111, textureX, textureY); // Box 14cp
 		bodyModel[273].addShapeBox(0, 0, 0, 1, 2, 3, 0, 0, -0.2f, 0, 0, -0.2f, 0, 0, -0.2f, 0, 0, -0.2f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-		bodyModel[273].setRotationPoint(41.6625f, -18.7f, -1.5f);
+		bodyModel[273].setRotationPoint(-41.0375f, -18.7f, -1.5f);
 
 		flipAll();
 	}

@@ -12,6 +12,7 @@ import trainaddon.common.rollingStock.Wagons.Passenger.EntityPassenger111A;
 import trainaddon.common.rollingStock.Wagons.Passenger.EntityPassenger6B_EN57;
 import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectricAEI_E_EU06;
 import trainaddon.common.rollingStock.Locomotives.Electric.EntityLocoElectric4Ep_EP07P;
+import trainaddon.common.rollingStock.Wagons.Passenger.EntityPassengerBdhpumn;
 
 public class AddonPackRollingStockEntityHandler
 {
@@ -216,6 +217,13 @@ public class AddonPackRollingStockEntityHandler
                         EnumTrainType.Diesel, 7.4, EntityLocoDiesel101D_SU42.SKINS, 12)
                         .setMHP(800).setMaxSpeed(90).setFuelConsumption(15).setTankCapacity(3000)
                         .setHeatingTime(150).setAccelerationRate(0.5).setBrakeRate(0.9).setBogieLocoPosition(-3.4),
+                Instance()
+        );
+
+        Traincraft.traincraftRegistry.RegisterRollingStockEntity(
+                AddonRollingStockItems.minecartBdhpumn.item,
+                new TrainRecord("Görlitz 88 / Bmnopux / Bdhpumn", EntityPassengerBdhpumn.class, AddonRollingStockItems.minecartBdhpumn.item,
+                        EnumTrainType.Passenger, 4.0, EntityPassengerBdhpumn.SKINS, 12),
                 Instance()
         );
     }
