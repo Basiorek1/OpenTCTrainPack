@@ -11,9 +11,6 @@ import train.common.seats.SeatRole;
 import trainaddon.client.render.rollingstock.passenger.ModelBdhpumn;
 import trainaddon.common.library.Info;
 
-/**
- * Wagon pietrowy Gorlitz 88 / Bmnopux / Bdhpumn - jedno entity na srodku (jak 111A).
- */
 public class EntityPassengerBdhpumn extends AbstractPassengerCar {
 
     private static final String TEX_DIR = "textures/trains/Wagons/Passenger/Bdhpumn_/";
@@ -22,7 +19,10 @@ public class EntityPassengerBdhpumn extends AbstractPassengerCar {
     // kazda linijka = 1 malowanie (Skin16, Skin17, ...)
     // NOWE DOPISUJ TYLKO NA KONCU
     private static final String[][] TEXTURES = {
-            {"Podstawowe", "Bdhpumn"},
+            {"PKP", "Bdhpumn_PKP"},          // Skin16
+            {"PKP - koniec składu", "Bdhpumn_PKP_koniec"},   // Skin17
+            {"Przewozy Regionalne", "Bdhpumn_PREG"},         // Skin18
+            {"Przewozy Regionalne - koniec składu", "Bdhpumn_PREG_koniec"},  // Skin19
     };
 
     // lista skinow do rejestracji: Skin16, Skin17, ... (tworzy sie sama)
@@ -95,7 +95,12 @@ public class EntityPassengerBdhpumn extends AbstractPassengerCar {
 
     // odstep przy sprzegu = ok. polowa dlugosci wagonu ze zderzakami
     @Override
-    public float getOptimalDistance(EntityMinecart cart) { return 4.9F; }
+    public float getOptimalDistance(EntityMinecart cart) {
+        if (cart instanceof train.common.api.Locomotive) {
+            return 5.2F;   // przy lokomotywie (sprawdzone z EP09)
+        }
+        return 4.95F;      // przy wagonach (np. 111A)
+    }
 
     @Override
     public void onRenderInsertRecord() {
